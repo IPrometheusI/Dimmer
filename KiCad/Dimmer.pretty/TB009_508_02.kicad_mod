@@ -1,0 +1,122 @@
+(footprint "TB009_508_02"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Same Sky TB009-508-02BE; pitch5.08 drill1.60mm; body10.16x10.5mm; CABLE FACE y=+4.9mm; rear y=-5.6mm. Datasheet p2 and supplied STEP opening vertices.")
+	(property "Reference" ""
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "03c51b15-2980-4f66-bdce-6739a80a1311")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "7e49521f-a47c-4dd7-8c41-4760265c47c3")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "423cde4a-93c2-4c99-b389-f44066ae37b3")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ff61d7d2-d0a7-4ec2-bc33-229dec50db52")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.69 3.6)
+		(end 7.77 3.6)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "38e804d0-6e06-4633-9534-bc6c6a46cd96")
+	)
+	(fp_rect
+		(start -2.69 5.05)
+		(end 7.77 -5.75)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "9d50dcc8-ca02-43c7-ab2a-8f19c0b97695")
+	)
+	(fp_rect
+		(start -2.79 5.15)
+		(end 7.87 -5.85)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "586eec94-9df5-4990-a1df-c570a93ebe74")
+	)
+	(fp_rect
+		(start -2.54 4.9)
+		(end 7.62 -5.6)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ac30b1eb-042a-47ad-bff3-af9f0234f8e3")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 3 3)
+		(drill 1.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a38e9188-18dc-4b61-a85f-89b2a5757032")
+	)
+	(pad "2" thru_hole circle
+		(at 5.08 0)
+		(size 3 3)
+		(drill 1.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "9c870e30-ded8-4c6e-9e2e-74ddd7d5fdda")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dmodels/TB009-508-02BE.stp"
+		(offset
+			(xyz 10.16 -4.9 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 0 -90)
+		)
+	)
+)

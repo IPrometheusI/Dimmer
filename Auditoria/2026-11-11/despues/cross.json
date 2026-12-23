@@ -1,0 +1,141 @@
+{
+  "analyzer_type": "cross_analysis",
+  "schema_version": "1.4.0",
+  "inputs": {
+    "source_files": [
+      "Auditoria/2026-11-11/despues/schematic.json",
+      "Auditoria/2026-11-11/despues/pcb.json"
+    ],
+    "source_hashes": {
+      "Auditoria/2026-11-11/despues/schematic.json": "41afd63da450ba7a06b16e7df54c4cbb3c566a2ad32acdfeaffa57ef7e99375e",
+      "Auditoria/2026-11-11/despues/pcb.json": "7b587fe8a5be3c3340996803573520a76a8935578aa9fd26112fb51c7315cff0"
+    },
+    "run_id": "20261111T084812Z-37158d",
+    "config_hash": null,
+    "upstream_artifacts": {
+      "schematic": {
+        "path": "Auditoria/2026-11-11/despues/schematic.json",
+        "sha256": "41afd63da450ba7a06b16e7df54c4cbb3c566a2ad32acdfeaffa57ef7e99375e",
+        "schema_version": "1.4.0",
+        "run_id": "20261111T084812Z-37158d"
+      },
+      "pcb": {
+        "path": "Auditoria/2026-11-11/despues/pcb.json",
+        "sha256": "7b587fe8a5be3c3340996803573520a76a8935578aa9fd26112fb51c7315cff0",
+        "schema_version": "1.4.0",
+        "run_id": "20261111T084812Z-37158d"
+      }
+    }
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "elapsed_s": 0.001,
+  "summary": {
+    "total_findings": 0,
+    "by_severity": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "findings": [],
+  "assessments": [],
+  "checks_run": [
+    {
+      "check": "CC-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 2,
+      "findings": 0
+    },
+    {
+      "check": "EG-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 2,
+      "findings": 0
+    },
+    {
+      "check": "DA-001",
+      "ran": false,
+      "reason_skipped": "no decoupling detector findings in schematic analysis",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "XV-001..003",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 19,
+      "findings": 0
+    },
+    {
+      "check": "NR-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 53,
+      "findings": 0
+    },
+    {
+      "check": "RP-002",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 53,
+      "findings": 0
+    },
+    {
+      "check": "TW-001",
+      "ran": false,
+      "reason_skipped": "no power regulator current estimates in schematic analysis",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "PS-002",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 10,
+      "findings": 0
+    },
+    {
+      "check": "VS-002",
+      "ran": false,
+      "reason_skipped": "no vias in PCB analysis",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "DP-005",
+      "ran": false,
+      "reason_skipped": "no differential pairs classified in schematic net_classifications",
+      "items_examined": 0,
+      "findings": 0
+    }
+  ],
+  "trust_summary": {
+    "total_findings": 0,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 0,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 0,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": null
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261111T084812Z-37158d"
+  }
+}

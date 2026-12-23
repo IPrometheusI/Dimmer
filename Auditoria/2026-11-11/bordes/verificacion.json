@@ -1,0 +1,89 @@
+{
+  "revision": "2.2",
+  "board_mm": [
+    70,
+    55
+  ],
+  "area_mm2": 3850,
+  "reduction_from_80x70_percent": 31.25,
+  "reduction_from_100x84_percent": 54.1667,
+  "schematic_pins_checked": 34,
+  "pcb_pad_nets_checked": 31,
+  "electrical_pads_with_both_mask_openings": 31,
+  "minimum_configured_clearance_mm": 1.6,
+  "copper_edge_clearance_mm": 1,
+  "drc_exclusions": 0,
+  "mounting_hole_grid_mm": [
+    60,
+    45
+  ],
+  "mounting_centers_mm": {
+    "H1": [
+      47.0,
+      45.0
+    ],
+    "H2": [
+      107.0,
+      45.0
+    ],
+    "H3": [
+      47.0,
+      90.0
+    ],
+    "H4": [
+      107.0,
+      90.0
+    ]
+  },
+  "edge_connectors": {
+    "J1": {
+      "mouth_center_mm": [
+        58.46,
+        40.4
+      ],
+      "outward_direction": [
+        0,
+        -1
+      ],
+      "body_to_edge_mm": 0.4
+    },
+    "J2": {
+      "mouth_center_mm": [
+        76.46,
+        40.4
+      ],
+      "outward_direction": [
+        0,
+        -1
+      ],
+      "body_to_edge_mm": 0.4
+    },
+    "J3": {
+      "mouth_center_mm": [
+        111.6,
+        54.0
+      ],
+      "outward_direction": [
+        1,
+        0
+      ],
+      "body_to_edge_mm": 0.4
+    }
+  },
+  "track_length_mm": 419.25,
+  "gate_length_mm": 32.194,
+  "external_RV1": {
+    "on_board": false,
+    "in_bom": true,
+    "connection": "J3.1 -> RV1.1; J3.2 -> RV1.2+3 joined at panel pot",
+    "qualification": "candidate only; power, wiper and shaft insulation pending"
+  },
+  "cross_analysis_adjudication": {
+    "XV-001": "Expected RV1 absent from PCB because on_board=no. Native parity checks pass."
+  },
+  "hashes": {
+    "KiCad/Dimmer.kicad_pcb": "9b3da39842cf41b01076c29910693a15e514eb64eadde7ee9f4a0cf1d1593aec",
+    "KiCad/Dimmer.kicad_sch": "fd9bc4115c819440cbfb51b824bb76ce58d52f3313cc7888fb44c5c4fd74c7d7",
+    "KiCad/Dimmer.kicad_pro": "f615e7253031aeb574a453ae09dbe70bdbe76bcef30f108c2755c3f2852df3d9"
+  }
+}

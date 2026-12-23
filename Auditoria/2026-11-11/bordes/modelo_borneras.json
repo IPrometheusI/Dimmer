@@ -1,0 +1,96 @@
+{
+  "method": "Rodrigues applied to actual KiCad VRML assembly transforms; STEP opening plane x=0, pin raw x=4.9; VRML units=2.54mm. PCB Y inverted from world Y.",
+  "STEP_sha256": "8b227fc343458e5be9c49ed4c2496f4d87a43bb388d84ef3c4b49de0779379e0",
+  "connectors": [
+    {
+      "reference": "J1",
+      "axis_angle": [
+        -0.57735,
+        0.57735,
+        0.57735,
+        4.18879
+      ],
+      "translation_vrml": [
+        20.0157,
+        -15.9055,
+        0.314961
+      ],
+      "mouth_center_xyz_mm": [
+        58.46,
+        40.4,
+        6.375
+      ],
+      "pin1_xyz_mm": [
+        61.0,
+        45.3,
+        0.8
+      ],
+      "pin2_xyz_mm": [
+        55.92,
+        45.3,
+        0.8
+      ],
+      "body_to_edge_mm": 0.4
+    },
+    {
+      "reference": "J2",
+      "axis_angle": [
+        -0.57735,
+        0.57735,
+        0.57735,
+        4.18879
+      ],
+      "translation_vrml": [
+        27.1024,
+        -15.9055,
+        0.314961
+      ],
+      "mouth_center_xyz_mm": [
+        76.46,
+        40.4,
+        6.375
+      ],
+      "pin1_xyz_mm": [
+        79.0,
+        45.3,
+        0.8
+      ],
+      "pin2_xyz_mm": [
+        73.92,
+        45.3,
+        0.8
+      ],
+      "body_to_edge_mm": 0.4
+    },
+    {
+      "reference": "J3",
+      "axis_angle": [
+        1.34016e-16,
+        0.707107,
+        0.707107,
+        3.14159
+      ],
+      "translation_vrml": [
+        43.937,
+        -18.2598,
+        0.314961
+      ],
+      "mouth_center_xyz_mm": [
+        111.6,
+        54.0,
+        6.375
+      ],
+      "pin1_xyz_mm": [
+        106.7,
+        56.54,
+        0.8
+      ],
+      "pin2_xyz_mm": [
+        106.7,
+        51.46,
+        0.8
+      ],
+      "body_to_edge_mm": 0.4
+    }
+  ]
+}

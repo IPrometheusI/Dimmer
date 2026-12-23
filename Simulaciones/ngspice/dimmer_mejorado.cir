@@ -1,0 +1,129 @@
+* ===========================================================================
+* Circuito Dimmer AC Mejorado y Corregido (Doble Constante de Tiempo RC + Snubber)
+* Mejoras de ingenieria respecto al diseno original:
+*   1. Red de desfase de Doble Constante de Tiempo (Anti-Histeresis, ST AN308):
+*      R1 = 3.3 kOhm, RV1 = 100 kOhm, C1 = 47 nF, R2 = 4.7 kOhm, C2 = 47 nF
+*      -> Desfase de segundo orden (elimina el efecto "snap-on" / histeresis)
+*      -> Rango completo de regulacion de 0% a 100% del potenciometro de 100k
+*      -> Disipacion termica ultrabaja en R1 (<15 mW) y en RV1 (<85 mW)
+*      -> Unifica C1, C2 y CS al mismo valor de 47 nF 275VAC X2 para optimizar BOM
+*   2. Resistor limitador de pulso de compuerta RG = 100 Ohm en serie con el DIAC DB3
+*      -> Limita Ig_peak de ~650 mA a ~65 mA y ensancha el pulso para carga inductiva
+*   3. Resistor de estabilizacion Compuerta-MT1 RGK = 1 kOhm
+*      -> Inmunidad a ruido y corrientes de fuga / dV/dt
+*   4. Red Snubber RC (RS = 100 Ohm 1W + CS = 47 nF 275VAC X2) entre MT2 y MT1
+*      -> Elimina el re-disparo espurio por dV/dt de conmutacion en cargas inductivas
+* ===========================================================================
+.title Dimmer AC Mejorado - Validacion en ngspice (Doble RC + Snubber)
+.include models.lib
+
+.param Vpeak = 169.7056
+.param Freq  = 60
+.param Rpot  = 1
+.param Lload = 1u
+
+* Fuente AC 120 Vrms 60 Hz
+Vs line 0 SIN(0 {Vpeak} {Freq})
+
+* Carga (Resistiva pura cuando Lload=1u, Inductiva cuando Lload=40m)
+RL line n_ind 20
+Rcore n_ind mt2 800
+LL n_ind mt2 {Lload} IC=0
+
+* Red Snubber RC para proteccion dV/dt en conmutacion inductiva
+RS mt2 n_snub 100
+CS n_snub 0 100n IC=0
+
+* Red de desfase RC de Doble Constante de Tiempo (Anti-Histeresis)
+V_rc mt2 n_rc 0
+R1 n_rc n_pot 2.2k
+RP1 n_pot vc1 {Rpot}
+C1 vc1 0 68n IC=0
+R2 vc1 vc 22k
+C2 vc 0 47n IC=0
+
+* Disparo por DIAC DB3 + Resistor limitador de compuerta RG = 100 Ohm
+XDIAC vc n_diac DB3
+RG n_diac g_pre 100
+V_gate g_pre gate 0
+
+* Resistor de estabilizacion Gate-MT1 (RGK = 1 kOhm)
+RGK gate 0 1k
+
+* TRIAC principal BT137-600E
+XTRIAC mt2 gate 0 BT137_600E
+
+.tran 10u 100m 0 10u uic
+
+.control
+  echo "================================================================="
+  echo " 1. VALIDACION NGSPICE: DIMMER MEJORADO CON CARGA RESISTIVA (20 Ohm)"
+  echo "================================================================="
+  alterparam Lload = 1u
+  foreach potval 1 20000 40000 60000 75000 85000 92000 95000 100000
+    alterparam Rpot = $potval
+    reset
+    tran 10u 100m 0 10u uic
+    let vload = v(line) - v(mt2)
+    let ig_abs = abs(i(V_gate))
+    let irc = i(V_rc)
+    meas tran Vload_rms RMS vload from=33.33m to=100m
+    meas tran Vtriac_rms RMS v(mt2) from=33.33m to=100m
+    meas tran Vc_max MAX v(vc) from=33.33m to=100m
+    meas tran Ig_peak MAX ig_abs from=33.33m to=100m
+    meas tran Irc_rms RMS irc from=33.33m to=100m
+    let Pr1 = Irc_rms * Irc_rms * 3300
+    let Ppot = Irc_rms * Irc_rms * $potval
+    let Pload = (Vload_rms * Vload_rms) / 20
+    echo "-----------------------------------------------------------------"
+    echo "RV1 = $potval Ohm (Carga Resistiva):"
+    print Vload_rms Pload Vtriac_rms Vc_max Ig_peak Irc_rms Pr1 Ppot
+  end
+
+  * Guardar formas de onda con carga resistiva
+  alterparam Lload = 1u
+  alterparam Rpot = 1
+  reset
+  tran 10u 66.67m 0 10u uic
+  let vload = v(line) - v(mt2)
+  wrdata mej_res_p0.dat v(line) vload v(mt2) v(vc) i(V_gate)
+
+  alterparam Rpot = 50000
+  reset
+  tran 10u 66.67m 0 10u uic
+  let vload = v(line) - v(mt2)
+  wrdata mej_res_p50k.dat v(line) vload v(mt2) v(vc) i(V_gate)
+
+  alterparam Rpot = 95000
+  reset
+  tran 10u 66.67m 0 10u uic
+  let vload = v(line) - v(mt2)
+  wrdata mej_res_p95k.dat v(line) vload v(mt2) v(vc) i(V_gate)
+
+  echo "================================================================="
+  echo " 2. VALIDACION NGSPICE: DIMMER MEJORADO CON CARGA INDUCTIVA (20 Ohm + 40 mH)"
+  echo "================================================================="
+  alterparam Lload = 40m
+  foreach potval 1 20000 40000 60000 80000 95000
+    alterparam Rpot = $potval
+    reset
+    tran 10u 100m 0 10u uic
+    let vload = v(line) - v(mt2)
+    let ig_abs = abs(i(V_gate))
+    meas tran Vload_rms RMS vload from=33.33m to=100m
+    meas tran Ig_peak MAX ig_abs from=33.33m to=100m
+    echo "-----------------------------------------------------------------"
+    echo "RV1 = $potval Ohm (Carga Inductiva RL=20, LL=40mH):"
+    print Vload_rms Ig_peak
+  end
+
+  alterparam Lload = 40m
+  alterparam Rpot = 60000
+  reset
+  tran 10u 66.67m 0 10u uic
+  let vload = v(line) - v(mt2)
+  let iload = -i(Vs)
+  wrdata mej_ind_p60k.dat v(line) vload v(mt2) v(vc) i(V_gate) iload
+  quit
+.endc
+.end

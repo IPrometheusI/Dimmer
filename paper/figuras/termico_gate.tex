@@ -1,0 +1,80 @@
+% Comparativa termica (potencia en RV1 y R1) y corriente pico de compuerta Ig_pk (1 columna IEEE).
+\documentclass[border=2pt]{standalone}
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={
+    group size=1 by 2,
+    vertical sep=6.5mm,
+    x descriptions at=edge bottom,
+  },
+  width=80mm,
+  height=36mm,
+  xmin=0, xmax=100,
+  xtick={0,20,40,60,80,100},
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+]
+  % --- Panel (a): Disipacion termica en potenciometro y R1 ---
+  \nextgroupplot[
+    ylabel={Potencia ($\si{mW}$)},
+    ymin=0, ymax=820,
+    ytick={0,200,400,600,800},
+    legend style={
+      at={(0.5,1.03)},
+      anchor=south,
+      font=\scriptsize,
+      inner sep=1pt,
+      column sep=3pt,
+      legend columns=4,
+    },
+  ]
+    \addplot[cbVermillion, line width=1.05pt, mark=square*, mark size=1.3pt]
+      table[col sep=comma, x=pct, y=ppot_v1_mw] {../datos/reg_sweep.csv};
+    \addlegendentry{$P_{P1}$ v1.0}
+
+    \addplot[cbOrange, line width=1.0pt, densely dashed, mark=diamond*, mark size=1.5pt]
+      table[col sep=comma, x=pct, y=pr1_v1_mw] {../datos/reg_sweep.csv};
+    \addlegendentry{$P_{R1}$ v1.0}
+
+    \addplot[cbBlue, line width=1.05pt, mark=*, mark size=1.3pt]
+      table[col sep=comma, x=pct, y=ppot_v2_mw] {../datos/reg_sweep.csv};
+    \addlegendentry{$P_{RV1}$ v2.0}
+
+    \addplot[cbGreen, line width=1.0pt, mark=triangle*, mark size=1.5pt]
+      table[col sep=comma, x=pct, y=pr1_v2_mw] {../datos/reg_sweep.csv};
+    \addlegendentry{$P_{R1}$ v2.0}
+
+    % Limite tipico de 500 mW para potenciometros de carbon
+    \draw[cbVermillion!70!black, densely dotted, line width=0.7pt] (axis cs:0,500) -- (axis cs:100,500);
+    \node[font=\tiny, text=cbVermillion!80!black, anchor=south west, fill=white, inner sep=0.8pt] at (axis cs:14,515)
+      {L\'imite t\'ermico $P_{\text{pot,m\'ax}} = \SI{500}{mW}$};
+
+    \node[panel label, fill=white, inner sep=1pt] at (rel axis cs:0.02,0.94) {(a)};
+
+  % --- Panel (b): Corriente pico de compuerta Ig_pk ---
+  \nextgroupplot[
+    xlabel={Posici\'on del potenci\'ometro ($\si{\percent}$)},
+    ylabel={$I_{G,\text{pk}}$ ($\si{mA}$)},
+    ymin=0, ymax=760,
+    ytick={0,150,300,450,600},
+    legend style={
+      at={(0.03,0.48)},
+      anchor=west,
+      font=\scriptsize,
+      inner sep=1pt,
+    },
+  ]
+    \addplot[cbVermillion, line width=1.05pt, mark=square*, mark size=1.3pt]
+      table[col sep=comma, x=pct, y=ig1_ma] {../datos/reg_sweep.csv};
+    \addlegendentry{$I_{G,\text{pk}}$ v1.0 (sin $R_G$: $\sim\SI{644}{mA}$)}
+
+    \addplot[cbBlue, line width=1.05pt, mark=*, mark size=1.3pt]
+      table[col sep=comma, x=pct, y=ig2_ma] {../datos/reg_sweep.csv};
+    \addlegendentry{$I_{G,\text{pk}}$ v2.0 (con $R_3=\SI{100}{\ohm}$: $\sim\SI{65}{mA}$)}
+
+    \node[panel label, fill=white, inner sep=1pt] at (rel axis cs:0.89,0.92) {(b)};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

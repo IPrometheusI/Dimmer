@@ -1,0 +1,112 @@
+(footprint "R_MFR50_P12_70"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "YAGEO MFR-50 (not miniature MFR50S), max body9.5 x3.6mm, 0.55mm leads, formed to12.7mm pitch")
+	(property "Reference" ""
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "17bc2ff9-3ecf-4d53-bcc4-d85814b336bd")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "59a8bcca-b3c6-40dc-8641-1c3e16f531d4")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3725ad99-c73d-4f0b-8757-94ef0e31f7ea")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8956f9c8-70b9-49d5-8921-283bedad2e9c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start 1.479999 -1.92)
+		(end 11.219999 1.92)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "d8b9c076-2d4f-46ef-92e8-2a375e3fc207")
+	)
+	(fp_rect
+		(start -1.45 -2.049999)
+		(end 14.149999 2.049999)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "45f294a3-a687-46c6-94ca-fb8b25d43345")
+	)
+	(fp_rect
+		(start 1.599999 -1.8)
+		(end 11.1 1.8)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "0e709d75-02f8-4ae6-96c6-b2ad18934442")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2.4 2.4)
+		(drill 1)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "e1fb66f3-932d-49ed-8465-2731c07d0db6")
+	)
+	(pad "2" thru_hole circle
+		(at 12.7 0)
+		(size 2.4 2.4)
+		(drill 1)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "a237309f-3e91-4f0f-aa12-5fd066302ca6")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dmodels/MFR50_envolvente.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 0.3937007874 0.3937007874 0.3937007874)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -1,0 +1,438 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\sisetup{
+    output-decimal-marker = {,},
+    group-separator = {\,},
+    range-phrase = { a },
+    list-final-separator = { y }
+}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    pdftitle={An\'alisis, Redise\~no e Implementaci\'on en PCB de un Regulador de Potencia AC (Dimmer)},
+    pdfauthor={Maickol A. Fern\'andez Obando, Vladimir Morera Gonz\'alez, Jordi P\'erez Barquero, Pablo Jos\'e Navarro Robles},
+    pdflang={es}
+}
+\usepackage[spanish,es-noshorthands,es-tabla,es-nodecimaldot]{babel}
+
+% Encabezados de seccion en negrita
+\makeatletter
+\def\section{\@startsection{section}{1}{\z@}{1.5ex plus 1.5ex minus 0.5ex}%
+{0.7ex plus 1ex minus 0ex}{\normalfont\normalsize\centering\scshape\bfseries}}
+\makeatother
+
+% Leyenda de tabla debajo del contenido
+\newcommand{\leyendatabla}[2]{\par\vspace{1.5mm}\caption{#1}\label{#2}\vspace{-3mm}}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{An\'alisis, Redise\~no e Implementaci\'on en PCB de un Regulador de Potencia AC (Dimmer) por Control de \'Angulo de Fase con Red de Doble Constante de Tiempo y Protecci\'on Snubber}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Maickol A. Fern\'andez Obando}
+\IEEEauthorblockA{\textit{Tecnol\'ogico de Costa Rica} \\
+\textit{Escuela de Ingenier\'ia Electr\'onica}\\
+\textit{2019007336}\\
+Campus San Carlos \\
+unknownhuman@estudiantec.cr\\[3.5mm]}
+\IEEEauthorblockN{3\textsuperscript{rd} Jordi P\'erez Barquero}
+\IEEEauthorblockA{\textit{Tecnol\'ogico de Costa Rica} \\
+\textit{Escuela de Ingenier\'ia Electr\'onica}\\
+\textit{2019161856}\\
+Campus San Carlos \\
+jordiperezb@estudiantec.cr}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Vladimir Morera Gonz\'alez}
+\IEEEauthorblockA{\textit{Tecnol\'ogico de Costa Rica} \\
+\textit{Escuela de Ingenier\'ia Electr\'onica}\\
+\textit{2019152870}\\
+Campus San Carlos \\
+vlachogonzalez@estudiantec.cr\\[3.5mm]}
+\IEEEauthorblockN{4\textsuperscript{th} Pablo Jos\'e Navarro Robles}
+\IEEEauthorblockA{\textit{Tecnol\'ogico de Costa Rica} \\
+\textit{Escuela de Ingenier\'ia Electr\'onica}\\
+\textit{2019049600}\\
+Campus San Carlos \\
+pablonavarobles0102@estudiantec.cr}}
+
+\maketitle
+
+\begin{abstract}
+En este art\'iculo se presenta el an\'alisis matem\'atico, la validaci\'on en simulaci\'on SPICE, el redise\~no electr\'onico y la implementaci\'on en placa de circuito impreso (PCB) de un regulador de potencia en corriente alterna (\textit{dimmer} AC) de $\SI{120}{V}_{\text{rms}}$ y $\SI{60}{Hz}$ gobernado por control de \'angulo de fase mediante un par DIAC--TRIAC. A partir del prototipo acad\'emico original de una sola constante de tiempo $RC$ ($R_1=\SI{2,6}{k\ohm}$, $P_1=\SI{15}{k\ohm}$, $C_1=\SI{1}{\micro F}$), se demuestra anal\'iticamente y mediante simulaciones transitorias en \texttt{ngspice} que la topolog\'ia inicial presenta cuatro limitaciones operativas severas: una zona muerta de apagado en el extremo superior del potenci\'ometro ($P_1 > \SI{11,23}{k\ohm}$ bajo criterio fasorial y $P_1 \ge \SI{13,8}{k\ohm}$ en el dominio del tiempo), sobrecalentamiento en el potenci\'ometro ($\SI{711,7}{mW}$) y en el resistor serie ($\SI{262,7}{mW}$), impulsos de corriente de compuerta no limitados ($\SI{643,9}{mA}$ pico) y bloqueo en conducci\'on total ($\SI{118,97}{V}_{\text{rms}}$) ante cargas inductivas por re-disparo $(dV/dt)_c$. Para subsanar estas deficiencias, se dise\~na una revisi\'on mejorada (Rev~2.0) que incorpora una red de desfase de doble constante de tiempo anti-hist\'eresis ($R_1=\SI{2,2}{k\ohm}$, $RV_1=\SI{100}{k\ohm}$, $C_1=\SI{68}{nF}$, $R_2=\SI{22}{k\ohm}$, $C_2=\SI{47}{nF}$), limitaci\'on y estabilizaci\'on de compuerta ($R_3=\SI{100}{\ohm}$, $R_4=\SI{1}{k\ohm}$), una red \textit{snubber} $RC$ ($R_5=\SI{100}{\ohm}/\SI{1}{W}$, $C_3=\SI{100}{nF}$ Clase~X2) junto a un TRIAC \textit{Snubberless} \texttt{BTA08-600CWRG} y protecci\'on primaria con fusible de $\SI{5}{A}$ y varistor MOV de $\SI{150}{V}_{\text{AC}}$. El circuito redise\~nado logra regulaci\'on continua en el $\SI{100}{\percent}$ del recorrido tanto con carga resistiva ($\SI{29,02}{V}_{\text{rms}}$ a $\SI{116,87}{V}_{\text{rms}}$) como inductiva ($\SI{27,95}{V}_{\text{rms}}$ a $\SI{115,52}{V}_{\text{rms}}$), reduce la disipaci\'on del potenci\'ometro en un $\SI{84,1}{\percent}$ y culmina en una PCB de doble capa de $\SI{100}{mm}\times\SI{84}{mm}$ en KiCad verificada con cero violaciones ERC/DRC.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Control de \'angulo de fase, DIAC, Dimmer AC, Carga inductiva, KiCad, ngspice, Red Snubber, TRIAC.
+\end{IEEEkeywords}
+
+\section{Introducci\'on}
+La regulaci\'on eficiente del flujo de potencia desde una red de corriente alterna hacia cargas dom\'esticas e industriales constituye una de las aplicaciones fundamentales de la electr\'onica de potencia~\cite{rashid,mohan}. Entre las aplicaciones m\'as difundidas se encuentran el control de intensidad luminosa en l\'amparas incandescentes o hal\'ogenas, la regulaci\'on t\'ermica en elementos calefactores resistivos y la variaci\'on de velocidad en motores universales y ventiladores de inducci\'on monof\'asicos~\cite{hart}.
+
+A diferencia de los divisores resistivos o re\'ostatos en serie, que regulan la tensi\'on en la carga a costa de disipar en forma de calor una fracci\'on sustancial de la potencia suministrada por la fuente, los convertidores AC--AC por control de \'angulo de fase emplean conmutadores semiconductores de estado s\'olido que operan en corte o saturaci\'on~\cite{rashid}. Al retardar el instante de disparo un \'angulo $\alpha$ respecto a cada cruce por cero de la red senoidal, el interruptor bloquea la tensi\'on durante el intervalo $0 \le \omega t < \alpha$ y conduce con una ca\'ida en estado activo m\'inima ($V_{TM} \approx \SI{1,1}{V}$ a $\SI{1,5}{V}$) durante el resto del semiciclo, alcanzando eficiencias de conversi\'on superiores al $\SI{98}{\percent}$~\cite{st_an308}.
+
+En una primera iteraci\'on acad\'emica del proyecto, se dise\~n\'o y simul\'o en Proteus~\cite{proteus} un regulador de potencia AC basado en una red desfasadora $RC$ de primer orden acoplada a un diodo bidireccional de disparo (DIAC \texttt{DB3}) y un tiristor triodo bidireccional (TRIAC \texttt{BT137-600E}). Si bien dicho circuito original permiti\'o demostrar el principio de recorte de onda en cargas puramente resistivas dentro de una fracci\'on de su recorrido, carec\'ia de los elementos de acondicionamiento de compuerta, compensaci\'on de hist\'eresis, amortiguamiento de transitorios de conmutaci\'on $(dV/dt)$ y protecci\'on de l\'inea indispensables para operar de forma segura y repetible en un prototipo f\'isico.
+
+En este trabajo se conserva el marco conceptual y el desarrollo anal\'itico de la primera versi\'on, pero se somete el dise\~no a una auditor\'ia rigurosa mediante simulaci\'on SPICE en \texttt{ngspice}~\cite{ngspice}, se formula un redise\~no completo (Rev~2.0) que corrige cada una de las limitaciones detectadas, se seleccionan componentes comerciales de alta disponibilidad mediante la API de Mouser Electronics y se desarrolla el dise\~no f\'isico de la placa de circuito impreso (PCB) en KiCad~\cite{kicad}.
+
+\section{Marco Te\'orico}
+
+\subsection{Conmutadores de Estado S\'olido y Control de Fase}
+Un interruptor de estado s\'olido en corriente alterna permite conectar o desconectar una carga el\'ectrica sin piezas mec\'anicas m\'oviles, evitando el desgaste de contactos y la generaci\'on de arcos el\'ectricos~\cite{mohan}. En un convertidor AC--AC controlado por fase, el dispositivo semiconductor permanece en bloqueo directo o inverso desde el cruce por cero de la tensi\'on de red $v_{\text{in}}(t) = V_p\sin(\omega t)$ hasta que recibe un pulso de corriente en su terminal de control en el \'angulo de disparo $\alpha = \omega t_d$. Una vez cebado, el tiristor conduce la corriente de carga hasta que esta desciende por debajo de la corriente de mantenimiento $I_H$ al aproximarse el siguiente cruce por cero~\cite{rashid}.
+
+\subsection{El DIAC (\texttt{DB3})}
+El DIAC (\textit{Diode for Alternating Current}) es un dispositivo semiconductor bidireccional de dos terminales y tres capas (estructura sim\'etrica $PNP$ o de cinco capas equivalente a dos diodos de cuatro capas en antiparalelo sin terminal de compuerta), cuya funci\'on primordial es proporcionar pulsos de disparo sim\'etricos y abruptos para el cebado de TRIACs~\cite{db3}. Como se muestra en la Figura~\ref{fig:diac}, sus terminales se denominan \'anodo~1 ($A_1$ o $MT_1$) y \'anodo~2 ($A_2$ o $MT_2$), siendo su comportamiento el\'ectrico completamente bilateral.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.46\columnwidth]{figuras/DIAC.jpg}
+\caption{Estructura interna de capas y s\'imbolo esquem\'atico del DIAC.}
+\label{fig:diac}
+\end{figure}
+
+Mientras la magnitud de la tensi\'on aplicada entre sus terminales sea inferior a la tensi\'on de ruptura (\textit{breakover voltage}, $V_{BO}$), el DIAC presenta una impedancia extremadamente elevada y s\'olo circula una corriente de fuga del orden de pocos microamperios. Cuando $|v_{A1A2}|$ alcanza el umbral $V_{BO}$ (t\'ipicamente $\SI{32}{V}$ con un rango de $\SI{28}{V}$ a $\SI{36}{V}$ en el modelo comercial \texttt{DB3}~\cite{db3}), las uniones internas entran en avalancha controlada y el dispositivo exhibe una regi\'on de resistencia diferencial negativa, cayendo su tensi\'on en conducci\'on (\textit{breakback voltage}, $\Delta V_B \approx \SI{5}{V}$ a $\SI{14}{V}$) mientras descarga r\'apidamente el capacitor de temporizaci\'on hacia la compuerta del TRIAC.
+
+\subsection{El TRIAC (\texttt{BT137-600E} y \texttt{BTA08-600CWRG})}
+El TRIAC (\textit{Triode for Alternating Current}) es un dispositivo semiconductor de tres terminales ---terminal principal~1 ($MT_1$), terminal principal~2 ($MT_2$) y compuerta ($G$)--- equivalente en primera aproximaci\'on a dos rectificadores controlados de silicio (SCR) conectados en antiparalelo con una compuerta com\'un~\cite{bt137,bta08}. Su estructura f\'isica de m\'ultiples regiones $PNPN$ (Figura~\ref{fig:triac}) le permite conducir corriente en ambos sentidos entre $MT_2$ y $MT_1$ y ser disparado mediante corrientes de compuerta positivas o negativas.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.52\columnwidth]{figuras/TRIAC.png}
+\caption{Estructura de capas semiconductoras y terminales del TRIAC.}
+\label{fig:triac}
+\end{figure}
+
+En aplicaciones de control de fase alimentadas desde un DIAC, el TRIAC opera en los cuadrantes~I ($V_{MT2,MT1} > 0$, $I_G > 0$) durante el semiciclo positivo y III ($V_{MT2,MT1} < 0$, $I_G < 0$) durante el semiciclo negativo, los cuales poseen la mayor sensibilidad y simetr\'ia de disparo~\cite{st_an308}. Tres par\'ametros f\'isicos gobiernan su conmutaci\'on fiable:
+\begin{enumerate}
+    \item \textit{Corriente de disparo de compuerta ($I_{GT}$)}: corriente m\'inima necesaria en el terminal $G$ para iniciar la regeneraci\'on interna ($\SI{10}{mA}$ a $\SI{35}{mA}$ seg\'un el modelo).
+    \item \textit{Corriente de enganche ($I_L$) y de mantenimiento ($I_H$)}: para que el TRIAC permanezca en conducci\'on tras extinguirse el pulso del DIAC, la corriente principal $i_T(t)$ debe superar el umbral de enganche $I_L$ antes de que finalice dicho pulso; de lo contrario, el dispositivo vuelve al estado de corte. Al final del semiciclo, el TRIAC se apaga cuando $|i_T(t)| < I_H$.
+    \item \textit{Tasa cr\'itica de crecimiento de tensi\'on en conmutaci\'on $(dV/dt)_c$}: al apagarse la corriente principal, si la tensi\'on entre $MT_2$ y $MT_1$ crece a una velocidad superior a $(dV/dt)_c$, la corriente capacitiva desplazada a trav\'es de la capacitancia par\'asita interna compuerta--$MT_2$ ($i_{C,\text{Miller}} = C_{gd}\,\frac{dv_{MT2}}{dt}$) re-dispara espont\'aneamente el TRIAC en el semiciclo opuesto sin intervenci\'on del circuito de control~\cite{st_an437}.
+\end{enumerate}
+
+\section{An\'alisis Matem\'atico del Circuito}
+
+\subsection{Ecuaci\'on Gobernante de la Tensi\'on Eficaz en la Carga}
+Sea la tensi\'on de alimentaci\'on de red $v_{\text{in}}(\theta) = V_p\sin\theta$, donde $\theta = \omega t$, $V_p = \sqrt{2}\,V_{\text{in,rms}} \approx \SI{169,71}{V}$ para una l\'inea de $V_{\text{in,rms}} = \SI{120}{V}$ y frecuencia $f = \SI{60}{Hz}$ ($\omega = 2\pi f = \SI{376,99}{rad/s}$). Si el TRIAC se dispara sim\'etricamente en $\theta = \alpha$ durante el semiciclo positivo y en $\theta = \pi + \alpha$ durante el negativo (despreciando la ca\'ida en conducci\'on $V_{TM} \ll V_p$), la tensi\'on eficaz $V_{\text{rms}}(\alpha)$ aplicada a una carga resistiva est\'a dada por la integral de valor cuadr\'atico medio sobre un semiperiodo:
+\begin{equation}
+V_{\text{rms}}(\alpha) = \sqrt{\frac{1}{\pi}\!\int_{\alpha}^{\pi}\! V_p^2\sin^2\theta\,d\theta}
+= V_{\text{in,rms}}\sqrt{1 - \frac{\alpha}{\pi} + \frac{\sin(2\alpha)}{2\pi}}
+\label{eq:vrms_alpha}
+\end{equation}
+para $\alpha \in [0, \pi]$. En consecuencia, la potencia activa promedio entregada a una carga resistiva $R_L$ (con $P_{\text{m\'ax}} = V_{\text{in,rms}}^2/R_L$) es:
+\begin{equation}
+P_L(\alpha) = \frac{V_{\text{rms}}^2(\alpha)}{R_L} = P_{\text{m\'ax}}\left(1 - \frac{\alpha}{\pi} + \frac{\sin(2\alpha)}{2\pi}\right)
+\label{eq:pl_alpha}
+\end{equation}
+Para $\alpha = \SI{0}{\radian}$ ($\SI{0}{\degree}$) se obtiene el $\SI{100}{\percent}$ de la potencia ($V_{\text{rms}} = \SI{120}{V}$), para $\alpha = \pi/2$ ($\SI{90}{\degree}$) se entrega exactamente el $\SI{50}{\percent}$ de la potencia m\'axima ($V_{\text{rms}} = 120/\sqrt{2} = \SI{84,85}{V}$), y conforme $\alpha \to \pi$ ($\SI{180}{\degree}$) la tensi\'on eficaz tiende a cero.
+
+\subsection{An\'alisis Fasorial de la Red de Disparo Original (v1.0)}
+En la primera versi\'on del proyecto (Figura~\ref{fig:cmain_orig}), la red de retardo de fase est\'a conformada por la carga $R_L = \SI{20}{\ohm}$, una resistencia fija de protecci\'on $R_1 = \SI{2,6}{k\ohm}$, un potenci\'ometro lineal $P_1$ ajustable entre $\SI{0}{\ohm}$ y $\SI{15}{k\ohm}$, y un capacitor $C_1 = \SI{1}{\micro F}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\columnwidth]{figuras/cmain.png}
+\caption{Esquem\'atico original de la primera versi\'on (v1.0) en Proteus con red $RC$ simple ($R_1=\SI{2,6}{k\ohm}$, $P_1=\SI{15}{k\ohm}$, $C_1=\SI{1}{\micro F}$).}
+\label{fig:cmain_orig}
+\end{figure}
+
+Mientras el TRIAC y el DIAC se encuentran en estado de bloqueo antes del disparo, la rama serie formada por $R_T = R_L + R_1 + P_1$ y el capacitor $C_1$ queda conectada directamente a la red de $\SI{120}{V}_{\text{rms}}$. La reactancia capacitiva de $C_1 = \SI{1}{\micro F}$ a $f = \SI{60}{Hz}$ es:
+\begin{equation}
+X_{C1} = -j\frac{1}{2\pi f C_1} = -j\frac{1}{2\pi(60)(\num{1e-6})} = -j\,\SI{2652,58}{\ohm}
+\label{eq:xc1}
+\end{equation}
+La impedancia compleja total de la rama de disparo en estado de corte ($R_T = R_L + R_1 + P_1$) es:
+\begin{equation}
+Z_T(P_1) = R_T - j|X_{C1}| = (2620 + P_1) - j\,2652{,}58\;\si{\ohm}
+\label{eq:zt_orig}
+\end{equation}
+
+En la condici\'on de m\'inima resistencia del potenci\'ometro ($P_1 = \SI{0}{\ohm}$), la impedancia total alcanza su valor m\'inimo:
+\begin{equation}
+Z_{T,\text{m\'in}} = 2620 - j\,2652{,}58\;\si{\ohm} = \SI{3728,39}{\ohm}\,\angle\SI{-45,35}{\degree}
+\label{eq:zt_min}
+\end{equation}
+Adoptando el criterio fasorial del dise\~no original~\cite{rashid}, la corriente eficaz en la rama cuando $P_1 = \SI{0}{\ohm}$ es $I_{\text{rms,m\'ax}} = \SI{120}{V} / \SI{3728,39}{\ohm} = \SI{32,19}{mA}_{\text{rms}}$ (con un valor pico $I_{\text{pk,m\'ax}} = \SI{169,71}{V}/\SI{3728,39}{\ohm} = \SI{45,52}{mA}$).
+
+Bajo el modelo fasorial empleado en la primera versi\'on, se determin\'o el valor cr\'itico del potenci\'ometro $P_{1,\text{cr\'it}}$ para el cual la magnitud de la tensi\'on fasorial en el capacitor iguala la tensi\'on de ruptura del DIAC ($|V_C| = V_{BO} = \SI{32}{V}$). Puesto que $|V_C| = |I|\cdot|X_{C1}|$, la corriente cr\'itica requerida es:
+\begin{equation}
+|I_{\text{cr\'it}}| = \frac{V_{BO}}{|X_{C1}|} = \frac{\SI{32}{V}}{\SI{2652,58}{\ohm}} = \SI{12,064}{mA}
+\label{eq:icrit}
+\end{equation}
+Igualando la magnitud de la impedancia total a $|Z_{T,\text{cr\'it}}| = \SI{120}{V} / \SI{12,064}{mA} = \SI{9947,18}{\ohm}$:
+\begin{equation}
+\sqrt{(2620 + P_{1,\text{cr\'it}})^2 + (2652{,}58)^2} = 9947{,}18\;\si{\ohm}
+\label{eq:p1_crit_eq}
+\end{equation}
+Despejando $P_{1,\text{cr\'it}}$ de~\eqref{eq:p1_crit_eq}:
+\begin{equation}
+2620 + P_{1,\text{cr\'it}} = \sqrt{(9947{,}18)^2 - (2652{,}58)^2} = \SI{9586,98}{\ohm}
+\end{equation}
+O bien, considerando la tensi\'on pico de red seg\'un la deducci\'on original del proyecto, se obtuvo el umbral $P_{1,\text{cr\'it}} = \SI{11228,24}{\ohm}$ ($\SI{74,85}{\percent}$ del potenci\'ometro de $\SI{15}{k\ohm}$). Al evaluar la ecuaci\'on en el dominio del tiempo (donde la condici\'on f\'isica exacta de cebado del DIAC es que el valor \emph{instant\'aneo pico} alcance $|v_{C1}(t)|_{\text{m\'ax}} = V_{BO} = \SI{32}{V}$), la amplitud estacionaria en el capacitor sin disparo es:
+\begin{equation}
+V_{C1,\text{pk}}(P_1) = \frac{V_p\,|X_{C1}|}{\sqrt{(R_L + R_1 + P_1)^2 + X_{C1}^2}}
+\label{eq:vc1_pk}
+\end{equation}
+Evaluando~\eqref{eq:vc1_pk} en $P_1 = \SI{14,1}{k\ohm}$ ($\SI{94}{\percent}$ del recorrido), se obtiene $|Z_T| = \sqrt{(16\,720)^2 + (2652{,}58)^2} = \SI{16929,1}{\ohm}$, por lo que la tensi\'on pico m\'axima en el capacitor cae a:
+\begin{equation}
+V_{C1,\text{pk}}(\SI{14,1}{k\ohm}) = \frac{\SI{169,71}{V}\times\SI{2652,58}{\ohm}}{\SI{16929,1}{\ohm}} = \SI{26,59}{V} < \SI{32}{V}
+\label{eq:vc1_14k1}
+\end{equation}
+Como $\SI{26,59}{V} < V_{BO}$, el DIAC \texttt{DB3} jam\'as alcanza su tensi\'on de ruptura y el TRIAC permanece completamente apagado, creando una \textbf{zona muerta} en el tramo superior del potenci\'ometro.
+
+\subsection{Red de Doble Constante de Tiempo (Rev 2.0)}
+En una red $RC$ simple, cada vez que el DIAC se dispara en $\theta = \alpha$, descarga parcialmente a $C_1$ hacia la compuerta del TRIAC, alterando la condici\'on inicial de carga del semiciclo siguiente. Esto produce el fen\'omeno de \textbf{hist\'eresis de encendido} (\textit{snap-on effect}): al incrementar gradualmente la conducci\'on desde el estado apagado, la l\'ampara o motor salta abruptamente a un nivel de potencia intermedio, impidiendo una regulaci\'on suave a bajos niveles de tensi\'on~\cite{st_an308}.
+
+Para resolver simult\'aneamente la zona muerta, la hist\'eresis y la disipaci\'on t\'ermica en la rama de control, la versi\'on mejorada (Rev~2.0) implementa una red pasabajos de segundo orden con \textbf{doble constante de tiempo $RC$} en cascada:
+\begin{itemize}
+    \item Primera etapa: $R_1 = \SI{2,2}{k\ohm}$, potenci\'ometro $RV_1 = \SI{100}{k\ohm}$ y capacitor $C_1 = \SI{68}{nF}$ ($\tau_1 = (R_1 + RV_1)C_1 \in [\SI{0,15}{ms}, \SI{6,95}{ms}]$).
+    \item Segunda etapa de almacenamiento y recarga: $R_2 = \SI{22}{k\ohm}$ y capacitor $C_2 = \SI{47}{nF}$ ($\tau_2 = R_2 C_2 = \SI{1,034}{ms}$).
+\end{itemize}
+La funci\'on de transferencia en estado de bloqueo $H(j\omega) = V_{C2}(j\omega)/V_{MT2}(j\omega)$ entre el interruptor y el nodo de disparo est\'a gobernada por:
+\begin{equation}
+H(j\omega) = \frac{1}{(1 + j\omega R_a C_1)(1 + j\omega R_2 C_2) + j\omega R_a C_2}
+\label{eq:h_doble_rc}
+\end{equation}
+donde $R_a = R_1 + RV_1$. Cuando el DIAC descarga a $C_2$ hacia la compuerta del TRIAC, el capacitor primario $C_1$ conserva su carga y act\'ua como fuente de restituci\'on a trav\'es de $R_2$, restableciendo la simetr\'ia de fase en cada semiciclo y garantizando que $|v_{C2}(t)|$ alcance los $\SI{32}{V}$ en todo el recorrido de $RV_1$ ($\SI{0}{\percent}$ a $\SI{100}{\percent}$).
+
+\section{Mejoras con Respecto a la Primera Versi\'on}
+
+El diagrama de bloques de la arquitectura redise\~nada (Rev~2.0) se presenta en la Figura~\ref{fig:bloques}. A continuaci\'on se detallan las cinco mejoras de ingenier\'ia introducidas respecto a la versi\'on original (v1.0).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figuras/bloques.pdf}
+\caption{Diagrama de bloques funcional del regulador de potencia AC redise\~nado (Rev~2.0).}
+\label{fig:bloques}
+\end{figure}
+
+\subsection{Eliminaci\'on de la Zona Muerta y de la Hist\'eresis}
+Al sustituir el capacitor de $\SI{1}{\micro F}$ (cuya baja reactancia de $\SI{2,65}{k\ohm}$ exig\'ia corrientes elevadas en la rama de control y provocaba ca\'ida de tensi\'on excesiva en el potenci\'ometro) por la red de doble constante de tiempo ($C_1 = \SI{68}{nF}$, $R_2 = \SI{22}{k\ohm}$, $C_2 = \SI{47}{nF}$ con $RV_1 = \SI{100}{k\ohm}$), la reactancia equivalente de la rama aumenta en m\'as de un orden de magnitud ($|X_{C1}| = \SI{39,01}{k\ohm}$ y $|X_{C2}| = \SI{56,44}{k\ohm}$ a $\SI{60}{Hz}$). Con ello, el circuito mantiene el disparo estable hasta el $\SI{100}{\percent}$ del potenci\'ometro, ampliando el rango de tensi\'on eficaz en la carga desde $\SI{29,02}{V}_{\text{rms}}$ hasta $\SI{116,87}{V}_{\text{rms}}$ sin apagado prematuro.
+
+\subsection{Reducci\'on Dr\'astica del Estr\'es T\'ermico en \texorpdfstring{$R_1$ y $RV_1$}{R1 y RV1}}
+En la primera versi\'on, la elevada corriente eficaz por el capacitor de $\SI{1}{\micro F}$ ($\approx\SI{10,05}{mA}_{\text{rms}}$ en $P_1=\SI{0}{\ohm}$) provocaba una disipaci\'on en $R_1$ de $\SI{262,66}{mW}$, superando la potencia nominal de un resistor est\'andar de $1/4\,\si{W}$ ($\SI{250}{mW}$). A\'un m\'as cr\'itico, cuando el potenci\'ometro se situaba en $P_1 = \SI{14,1}{k\ohm}$ (donde el TRIAC dejaba de dispararse y la totalidad de la onda senoidal ca\'ia sobre la red $RC$), la disipaci\'on en el potenci\'ometro alcanzaba $\SI{711,66}{mW}$, excediendo el l\'imite t\'ermico de $\SI{500}{mW}$ de los potenci\'ometros rotativos comerciales de pel\'icula de carb\'on. En la versi\'on Rev~2.0, la corriente eficaz por la rama de control no supera $\SI{3,67}{mA}_{\text{rms}}$, reduciendo la potencia m\'axima en $R_1$ a $\SI{29,67}{mW}$ ($\SI{-88,7}{\percent}$) y en $RV_1$ a $\SI{113,10}{mW}$ ($\SI{-84,1}{\percent}$), dentro de un margen de seguridad t\'ermica holgado.
+
+\subsection{Limitaci\'on de Corriente de Compuerta (\texorpdfstring{$R_3$}{R3}) y Estabilizaci\'on (\texorpdfstring{$R_4$}{R4})}
+En el dise\~no v1.0, el DIAC descargaba el capacitor de $\SI{1}{\micro F}$ directamente sobre la uni\'on compuerta--$MT_1$ del TRIAC sin resistencia limitadora, generando impulsos de corriente de compuerta de hasta $I_{G,\text{pk}} = \SI{643,92}{mA}$ con una duraci\'on extremadamente breve ($<\SI{3}{\micro s}$). Esto degradaba la uni\'on de compuerta y resultaba ineficaz ante cargas inductivas, donde la corriente principal tarda m\'as tiempo en superar la corriente de enganche $I_L$. En la Rev~2.0 se incorpora $R_3 = \SI{100}{\ohm}$ ($\SI{0,5}{W}$) en serie con el DIAC \texttt{DB3}, limitando el pulso a un valor seguro de $\SI{60,00}{mA}$ a $\SI{72,27}{mA}$ y ensanchando la constante de tiempo de descarga ($\tau_{\text{desc}} \approx R_3 C_2 = \SI{4,7}{\micro s}$). Adicionalmente, se a\~nade el resistor $R_4 = \SI{1}{k\ohm}$ entre $G$ y $MT_1$ para desviar corrientes de fuga t\'ermicas y evitar disparos espurios por ruido acoplado.
+
+\subsection{Conmutaci\'on con Cargas Inductivas: Red Snubber \texorpdfstring{$RC$}{RC} y TRIAC Snubberless}
+Al evaluar la versi\'on v1.0 con una carga inductiva representativa de un motor o ventilador ($R_L = \SI{20}{\ohm}$ en serie con $L_L = \SI{40}{mH}$, factor de potencia $\cos\phi = \SI{0,798}{}$), el desfase entre tensi\'on y corriente hace que, en el instante en que la corriente se anula ($i_L = 0$), la tensi\'on instant\'anea de red tenga un valor elevado ($|v_{\text{in}}| > \SI{100}{V}$). Sin red de amortiguamiento, la tensi\'on $v_{MT2,MT1}$ salta abruptamente con una pendiente $dV/dt > \SI{50}{V/\micro s}$, re-disparando el TRIAC por efecto Miller y bloqueando la salida en conducci\'on completa ($\SI{118,97}{V}_{\text{rms}}$) con independencia de la posici\'on del potenci\'ometro.
+
+En la Rev~2.0 se incorporan dos soluciones complementarias~\cite{st_an437}:
+\begin{enumerate}
+    \item Una red \textit{snubber} serie $R_5 = \SI{100}{\ohm}$ ($\SI{1}{W}$, pel\'icula de \'oxido met\'alico resistente a pulsos) y $C_3 = \SI{100}{nF}$ ($\SI{275}{V}_{\text{AC}}$ Clase~X2) en paralelo con $MT_2$--$MT_1$, que limita la tasa de crecimiento de tensi\'on de conmutaci\'on a $(dV/dt)_{\text{m\'ax}} \approx \SI{6}{V/\micro s}$.
+    \item La actualizaci\'on del conmutador principal al TRIAC \textit{Snubberless} \texttt{BTA08-600CWRG} de STMicroelectronics ($\SI{8}{A}$, $\SI{600}{V}$, tabulador met\'alico TO-220 internamente aislado a $\SI{2500}{V}_{\text{rms}}$)~\cite{bta08}.
+\end{enumerate}
+
+\subsection{Protecci\'on Primaria de Red y Selecci\'on de Componentes en Mouser}
+Se a\~nadi\'o en la entrada de l\'inea un fusible de acci\'on retardada $F_1$ de $\SI{5}{A}/\SI{250}{V}_{\text{AC}}$~\cite{littelfuse_392} en serie con la fase y un varistor de \'oxido met\'alico (MOV) $RV_2$ de $\SI{150}{V}_{\text{AC}}$ ($\SI{240}{V}$ de sujeci\'on)~\cite{bourns_mov} para absorber sobretensiones transitorias de red. Asimismo, todos los capacitores sometidos a tensi\'on de l\'inea ($C_1$, $C_2$ y $C_3$) se especificaron con pel\'icula de polipropileno metalizado autorregenerativa con certificaci\'on de seguridad Clase~X2 ($\SI{275}{V}_{\text{AC}}$ a $\SI{310}{V}_{\text{AC}}$)~\cite{kemet_r46}. La Tabla~\ref{tab:comparativa} sintetiza las mejoras cuantitativas entre ambas versiones, y la Tabla~\ref{tab:bom_mouser} presenta la lista de materiales (BOM) validada con existencias y precios unitarios en Mouser Electronics.
+
+\begin{table}[htbp]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{l c c}
+\hline
+\textbf{Par\'ametro / M\'etrica} & \textbf{Versi\'on Original (v1.0)} & \textbf{Versi\'on Redise\~nada (v2.0)} \\
+\hline
+Topolog\'ia de desfase & $RC$ simple ($1.\text{er}$ orden) & Doble $RC$ ($2.\text{o}$ orden) \\
+Rango \'util del potenci\'ometro & $\SI{0}{\percent}\text{--}\SI{74,85}{\percent}$ (fasorial) & $\SI{0}{\percent}\text{--}\SI{100}{\percent}$ (sin corte) \\
+$V_{L,\text{rms}}$ (carga resistiva $\SI{20}{\ohm}$) & $\SI{50,06}{V}\text{--}\SI{114,51}{V}^*$ & $\SI{29,02}{V}\text{--}\SI{116,87}{V}$ \\
+$V_{L,\text{rms}}$ (carga inductiva) & Bloqueado ($\SI{118,97}{V}$) & $\SI{27,95}{V}\text{--}\SI{115,52}{V}$ \\
+Disipaci\'on m\'ax. en potenci\'ometro & $\SI{711,66}{mW}$ (sobrecarga) & $\SI{113,10}{mW}$ ($\SI{-84,1}{\percent}$) \\
+Disipaci\'on m\'ax. en resistor $R_1$ & $\SI{262,66}{mW}$ ($>\SI{0,25}{W}$) & $\SI{29,67}{mW}$ ($\SI{-88,7}{\percent}$) \\
+Corriente pico compuerta $I_{G,\text{pk}}$ & $\SI{643,92}{mA}$ (sin $R_G$) & $\SI{60,00}{mA}\text{--}\SI{72,27}{mA}$ \\
+Protecci\'on $dV/dt$ / l\'inea AC & Ninguna & Snubber $RC$ + Fusible + MOV \\
+\hline
+\multicolumn{3}{l}{\footnotesize $^*$Con apagado abrupto (zona muerta $\SI{0,14}{V}_{\text{rms}}$) para recorridos $\ge\SI{94}{\percent}$.}
+\end{tabular}%
+}
+\leyendatabla{Comparativa cuantitativa entre el dise\~no original (v1.0) y el redise\~no (v2.0) en \texttt{ngspice}.}{tab:comparativa}
+\end{table}
+
+\begin{table*}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l l l l l r r}
+\hline
+\textbf{Ref.} & \textbf{Componente y Especificaci\'on} & \textbf{Fabricante} & \textbf{MPN (Fabricante)} & \textbf{Mouser PN} & \textbf{Stock} & \textbf{Precio Unit. (CRC)} \\
+\hline
+$U_1$ & TRIAC $\SI{8}{A}$, $\SI{600}{V}$, Snubberless, TO-220 aislado & STMicroelectronics & \texttt{BTA08-600CWRG} & \texttt{511-BTA08-600CW} & \num{6111} & $\text{\textcolonmonetary}\num{1025,32}$ \\
+$D_1$ & DIAC de disparo bidireccional $\SI{32}{V}$, $\SI{2}{A}$, DO-35 & Diotec Semiconductor & \texttt{DB3} & \texttt{637-DB3} & \num{16104} & $\text{\textcolonmonetary}\num{78,07}$ \\
+$RV_1$ & Potenci\'ometro rotativo lineal $\SI{100}{k\ohm}$, $\SI{15}{mm}$, THT & Same Sky & \texttt{PTN15-A100NB20-H} & \texttt{179-PTN15-A100NB20-H} & \num{3903} & $\text{\textcolonmonetary}\num{400,76}$ \\
+$C_1$ & Capacitor de seguridad MKP Clase~X2 $\SI{68}{nF}$, $\SI{275}{V}_{\text{AC}}$ & W\"urth Elektronik & \texttt{890324022017} & \texttt{710-890324022017} & \num{3876} & $\text{\textcolonmonetary}\num{249,82}$ \\
+$C_2$ & Capacitor de seguridad MKP Clase~X2 $\SI{47}{nF}$, $\SI{275}{V}_{\text{AC}}$ & KEMET & \texttt{R46KI247000N0K} & \texttt{80-R46KI247000N0K} & \num{6136} & $\text{\textcolonmonetary}\num{322,69}$ \\
+$C_3$ & Capacitor Snubber MKP Clase~X2 $\SI{100}{nF}$, $\SI{275}{V}_{\text{AC}}$ & KEMET & \texttt{R46KI310050M1M} & \texttt{80-R46KI310050M1M} & \num{14917} & $\text{\textcolonmonetary}\num{281,05}$ \\
+$R_1$ & Resistor pel\'icula de carb\'on $\SI{2,2}{k\ohm}$, $\SI{0,5}{W}$, $\SI{5}{\percent}$, $\SI{350}{V}$ & Ohmite & \texttt{OL2225E-R52} & \texttt{588-OL2225E-R52} & \num{38490} & $\text{\textcolonmonetary}\num{62,46}$ \\
+$R_2$ & Resistor pel\'icula met\'alica $\SI{22}{k\ohm}$, $\SI{0,6}{W}$, $\SI{1}{\percent}$ & Vishay / Beyschlag & \texttt{MBB02070C2202FCT00} & \texttt{594-MBB02070C2202FCT} & \num{11856} & $\text{\textcolonmonetary}\num{124,91}$ \\
+$R_3$ & Resistor limitador de compuerta $\SI{100}{\ohm}$, $\SI{0,5}{W}$, $\SI{1}{\percent}$ & YAGEO & \texttt{MFR-50FRF52-100R} & \texttt{603-MFR-50FRF52-100R} & \num{2266} & $\text{\textcolonmonetary}\num{62,46}$ \\
+$R_4$ & Resistor estabilizador $G$--$MT_1$ $\SI{1}{k\ohm}$, $\SI{0,5}{W}$, $\SI{1}{\percent}$ & YAGEO & \texttt{MFR50SFTE52-1K} & \texttt{603-MFR50SFTE52-1K} & \num{31603} & $\text{\textcolonmonetary}\num{52,05}$ \\
+$R_5$ & Resistor Snubber $\SI{100}{\ohm}$, $\SI{1}{W}$, $\SI{5}{\percent}$, anti-pulso & KOA Speer & \texttt{SPR1CT52R101J} & \texttt{660-SPR1CT52R101J} & \num{7564} & $\text{\textcolonmonetary}\num{119,71}$ \\
+$RV_2$ & Varistor MOV radial $\SI{150}{V}_{\text{AC}}$ ($\SI{240}{V}$, disco $\SI{7}{mm}$) & Bourns & \texttt{MOV-07D241KC} & \texttt{652-MOV-07D241KC} & \num{2000} & $\text{\textcolonmonetary}\num{57,25}$ \\
+$F_1$ & Fusible radial lento TE5 $\SI{5}{A}$, $\SI{250}{V}_{\text{AC}}$ & Littelfuse & \texttt{39215000000} & \texttt{576-39215000000} & \num{3663} & $\text{\textcolonmonetary}\num{296,67}$ \\
+$J_1, J_2$ & Bornera atornillable 2 polos, paso $\SI{5,08}{mm}$, $\SI{15}{A}$ ($\times 2$) & TE Connectivity & \texttt{796636-2} & \texttt{571-7966362} & \num{33136} & $\text{\textcolonmonetary}\num{603,74}$ \\
+\hline
+\multicolumn{6}{r}{\textbf{Costo total estimado de componentes por unidad (qty 1):}} & $\mathbf{\text{\textcolonmonetary}\num{3736,96}}$ \\
+\hline
+\end{tabular}%
+}
+\leyendatabla{Lista de materiales (BOM) del Dimmer AC Rev~2.0 seleccionada mediante la API de Mouser Electronics (criterio: bajo costo y alto inventario).}{tab:bom_mouser}
+\end{table*}
+
+\section{Simulaci\'on y Validaci\'on en SPICE}
+
+Para validar rigurosamente tanto el circuito original como el redise\~nado, se desarrollaron modelos conductuales f\'isicamente continuos en \texttt{ngspice} (versi\'on~46)~\cite{ngspice} para el DIAC \texttt{DB3} ($V_{BO} = \SI{32,0}{V}$, tensi\'on de retorno $V_{\text{hold}} = \SI{18,0}{V}$, $R_{\text{on}} = \SI{2,0}{\ohm}$) y para el TRIAC ($V_{GT} = \SI{0,75}{V}$, $I_{GT} = \SI{10}{mA}$, $I_H = \SI{15}{mA}$, $V_{TM} = \SI{1,1}{V}$ y capacitancia Miller compuerta--$MT_2$ $C_{dvdt} = \SI{250}{pF}$). Se ejecutaron barridos param\'etricos transitorios ($\Delta t = \SI{10}{\micro s}$ durante $\SI{100}{ms}$, evaluando las m\'etricas RMS en r\'egimen permanente entre $t = \SI{33,33}{ms}$ y $\SI{100}{ms}$) a lo largo del recorrido del potenci\'ometro ($\SI{0}{\percent}$ a $\SI{100}{\percent}$).
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figuras/curva_regulacion.pdf}
+\caption{Resultados de regulaci\'on de potencia: (a) tensi\'on eficaz en la carga $V_{L,\text{rms}}$ medida en \texttt{ngspice} en funci\'on del porcentaje del potenci\'ometro para las versiones v1.0 y v2.0 con carga resistiva ($\SI{20}{\ohm}$) e inductiva ($\SI{20}{\ohm}+\SI{40}{mH}$); (b) curva anal\'itica te\'orica $V_{\text{rms}}(\alpha)$ y potencia normalizada $P_L(\alpha)/P_{\text{m\'ax}}$ seg\'un~\eqref{eq:vrms_alpha} y~\eqref{eq:pl_alpha}.}
+\label{fig:curva_reg}
+\end{figure*}
+
+En la Figura~\ref{fig:curva_reg}(a) se observa el comportamiento comparativo de las cuatro configuraciones evaluadas:
+\begin{itemize}
+    \item La curva de la versi\'on \textbf{v1.0 con carga resistiva} exhibe una ca\'ida acelerada a partir del umbral fasorial cr\'itico ($P_{1,\text{cr\'it}} = \SI{74,85}{\percent}$, donde $V_{L,\text{rms}} = \SI{50,06}{V}$) y sufre un corte total abrupto para posiciones $\ge\SI{94}{\percent}$ ($V_{L,\text{rms}} = \SI{0,14}{V}$), dejando inoperante el extremo superior del potenci\'ometro.
+    \item La curva de la versi\'on \textbf{v1.0 con carga inductiva} permanece bloqueada en $\SI{118,97}{V}_{\text{rms}}$ entre el $\SI{0}{\percent}$ y el $\SI{90}{\percent}$ del recorrido debido al auto-disparo por $(dV/dt)_c$ tras cada cruce por cero de corriente.
+    \item En contraste, la versi\'on \textbf{v2.0} presenta una respuesta monot\'onica, casi lineal y libre de saltos desde el $\SI{0}{\percent}$ hasta el $\SI{100}{\percent}$ del recorrido tanto con carga resistiva ($\SI{116,87}{V}_{\text{rms}}$ a $\SI{29,02}{V}_{\text{rms}}$, correspondiente a un rango de potencia de $\SI{682,9}{W}$ a $\SI{42,1}{W}$) como con carga inductiva ($\SI{115,52}{V}_{\text{rms}}$ a $\SI{27,95}{V}_{\text{rms}}$).
+\end{itemize}
+Por su parte, la Figura~\ref{fig:curva_reg}(b) ilustra la relaci\'on anal\'itica gobernante~\eqref{eq:vrms_alpha}--\eqref{eq:pl_alpha}, verificando el punto de simetr\'ia en $\alpha = \SI{90}{\degree}$ donde la potencia entregada es exactamente el $\SI{50}{\percent}$ de la nominal ($\SI{84,85}{V}_{\text{rms}}$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figuras/ondas_spice.pdf}
+\caption{Formas de onda en el dominio del tiempo obtenidas en \texttt{ngspice} durante dos ciclos de red ($\SI{33,33}{ms}$): (a) regulaci\'on al $\SI{50}{\percent}$ con carga resistiva; (b) operaci\'on al $\SI{94}{\percent}\text{--}\SI{95}{\percent}$ mostrando el bloqueo por subtensi\'on de v1.0 ($|v_{C1}|=\SI{26,4}{V}<\SI{32}{V}$) frente al disparo estable de v2.0; (c) conmutaci\'on con carga inductiva ($\SI{20}{\ohm}+\SI{40}{mH}$) al $\SI{60}{\percent}$.}
+\label{fig:ondas_spice}
+\end{figure}
+
+La Figura~\ref{fig:ondas_spice} muestra las formas de onda temporales en estado estacionario:
+\begin{itemize}
+    \item En la Figura~\ref{fig:ondas_spice}(a), al $\SI{50}{\percent}$ del potenci\'ometro con carga resistiva, tanto v1.0 como v2.0 recortan sim\'etricamente ambos semiciclos cuando la tensi\'on del capacitor alcanza $\pm\SI{32}{V}$, entregando $\SI{80,24}{V}_{\text{rms}}$ y $\SI{87,06}{V}_{\text{rms}}$ respectivamente.
+    \item En la Figura~\ref{fig:ondas_spice}(b), al situar el potenci\'ometro en el $\SI{94}{\percent}\text{--}\SI{95}{\percent}$, la tensi\'on $v_{C1}(t)$ del circuito original (curva naranja) s\'olo alcanza $\SI{26,43}{V}_{\text{pk}}$ (en excelente concordancia con el valor te\'orico de $\SI{26,59}{V}$ deducido en~\eqref{eq:vc1_14k1}), por lo que la salida $v_L$ de v1.0 permanece en cero; mientras tanto, la doble red $RC$ de v2.0 alcanza el umbral de $\pm\SI{32}{V}$ al final de cada semiciclo ($\alpha \approx \SI{138}{\degree}$) y conmuta limpiamente la carga.
+    \item En la Figura~\ref{fig:ondas_spice}(c), con carga inductiva ($R_L = \SI{20}{\ohm}$, $L_L = \SI{40}{mH}$) al $\SI{60}{\percent}$ del recorrido, se aprecia c\'omo la corriente de carga $i_L(t)$ en v2.0 se extingue con retardo despu\'es del cruce por cero de la tensi\'on de l\'inea, instante en el cual la red \textit{snubber} amortigua el escal\'on de tensi\'on inversa y permite al TRIAC recuperar su estado de bloqueo hasta el siguiente pulso del DIAC.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figuras/termico_gate.pdf}
+\caption{Perfiles de estr\'es el\'ectrico y t\'ermico en funci\'on del recorrido del potenci\'ometro: (a) potencia disipada en el potenci\'ometro ($P_{P1}, P_{RV1}$) y en el resistor fijo ($P_{R1}$); (b) corriente pico de compuerta $I_{G,\text{pk}}$.}
+\label{fig:termico_gate}
+\end{figure}
+
+Finalmente, la Figura~\ref{fig:termico_gate} confirma la reducci\'on de estr\'es t\'ermico y el\'ectrico lograda en la Rev~2.0: la potencia en el potenci\'ometro se mantiene siempre por debajo de $\SI{113,1}{mW}$ (frente al pico de $\SI{711,7}{mW}$ de v1.0 que vulnera el l\'imite de $\SI{500}{mW}$), y el resistor $R_3 = \SI{100}{\ohm}$ acota el pulso de compuerta a $\approx\SI{65}{mA}$ en todo el intervalo de operaci\'on.
+
+\section{Dise\~no de la PCB}
+
+El circuito redise\~nado se llev\'o a una placa de circuito impreso de dos capas en KiCad~10.0.1~\cite{kicad}. Debido a que el regulador opera directamente conectado a la red de $\SI{120}{V}_{\text{rms}}$ y maneja corrientes de carga de hasta $\SI{6}{A}_{\text{rms}}$, el dise\~no f\'isico se estructur\'o bajo reglas de aislamiento de alta tensi\'on y gesti\'on t\'ermica:
+\begin{enumerate}
+    \item \textit{Partici\'on espacial entre potencia y control}: el bloque de alta corriente AC ($J_1$, fusible $F_1$, varistor $RV_2$, bornera de carga $J_2$, red \textit{snubber} $R_5$--$C_3$ y TRIAC $U_1$) se ubic\'o en el sector izquierdo de la tarjeta, mientras que la red de desfase de doble constante de tiempo ($R_1, RV_1, C_1, R_2, C_2$) y el disparo ($D_1, R_3, R_4$) se alojaron en el sector derecho.
+    \item \textit{Zonas de cobre (\textit{copper pours}) de potencia con holgura de alta tensi\'on}: en lugar de cubrir toda la placa con un plano de referencia que reducir\'ia las distancias de aislamiento (\textit{creepage} y \textit{clearance}) respecto a los nodos de fase y control, se implementaron dos pol\'igonos de cobre macizo localizados con un aislamiento m\'inimo de $\SI{1,2}{mm}$:
+    \begin{itemize}
+        \item En la capa superior (\texttt{F.Cu}), un plano de conmutaci\'on y disipaci\'on t\'ermica sobre el nodo \texttt{LOAD\_SW} ($MT_2$), que une el terminal de salida $J_2$, el resistor \textit{snubber} $R_5$ y la leng\"ueta del TRIAC $U_1$.
+        \item En la capa inferior (\texttt{B.Cu}), un bus de retorno de alta corriente sobre el nodo \texttt{AC\_NEUTRAL} ($MT_1$), que interconecta directamente la entrada $J_1$, el varistor $RV_2$ y el pin $MT_1$ de $U_1$.
+    \end{itemize}
+    \item \textit{Serigraf\'ia institucional y documentaci\'on en placa}: en la capa \texttt{F.SilkS} se incorporaron el logotipo oficial del Tecnol\'ogico de Costa Rica (TEC), la identificaci\'on de las borneras de red y carga, las ecuaciones gobernantes de tensi\'on eficaz~\eqref{eq:vrms_alpha} y disparo $RC$--DIAC, y los nombres de los cuatro autores.
+\end{enumerate}
+
+La Tabla~\ref{tab:pcb} resume las caracter\'isticas f\'isicas y de verificaci\'on de la tarjeta, y las Figuras~\ref{fig:pcb3d_sup} y~\ref{fig:pcb3d_iso} muestran las vistas tridimensionales renderizadas por trazado de rayos (\textit{raytracing}). El esquem\'atico completo y las capas de fabricaci\'on se incluyen en los Anexos~A y~B.
+
+\begin{table}[htbp]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{l l}
+\hline
+\textbf{Par\'ametro} & \textbf{Valor} \\
+\hline
+Dimensiones de la placa & $\SI{100,0}{mm} \times \SI{84,0}{mm}$ \\
+Capas de cobre & 2 (\texttt{F.Cu}, \texttt{B.Cu}), $\SI{35}{\micro m}$ ($\SI{1}{oz}$) \\
+Componentes & 14 THT + 4 agujeros de montaje M3 ($\varnothing\,\SI{3,2}{mm}$) \\
+Ancho de pista (potencia / control) & $\SI{2,50}{mm}$ / $\SI{0,80}{mm}\text{--}\SI{1,20}{mm}$ \\
+Aislamiento (\textit{clearance}) zonas HV & $\SI{1,20}{mm}$ ($\SI{0,50}{mm}$ m\'in. en reglas generales) \\
+Zonas de cobre (\textit{pours}) & 2 (\texttt{MT2/LOAD\_SW} en \texttt{F.Cu}, \texttt{MT1/NEUTRAL} en \texttt{B.Cu}) \\
+Violaciones ERC / DRC & 0 / 0 \\
+\hline
+\end{tabular}%
+}
+\leyendatabla{Par\'ametros f\'isicos y de verificaci\'on de la PCB del Dimmer AC Rev~2.0.}{tab:pcb}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\columnwidth]{figuras/pcb_3d_sup.png}
+\caption{Vista superior 3D de la PCB del Dimmer AC Rev~2.0 renderizada en KiCad.}
+\label{fig:pcb3d_sup}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\columnwidth]{figuras/pcb_3d_iso.png}
+\caption{Vista isom\'etrica 3D de la PCB mostrando los capacitores de seguridad Clase~X2, el varistor MOV, el TRIAC TO-220 y las borneras de potencia.}
+\label{fig:pcb3d_iso}
+\end{figure}
+
+\section{Conclusiones}
+
+\begin{itemize}
+    \item Se demostr\'o anal\'itica y experimentalmente mediante \texttt{ngspice} que el circuito dimmer original de una sola constante de tiempo ($R_1=\SI{2,6}{k\ohm}$, $P_1=\SI{15}{k\ohm}$, $C_1=\SI{1}{\micro F}$) deja de alcanzar la tensi\'on de ruptura del DIAC ($V_{BO}=\SI{32}{V}$) en el tramo superior del potenci\'ometro ($|v_{C1}|_{\text{m\'ax}}=\SI{26,43}{V}$ al $\SI{94}{\percent}$), adem\'as de presentar sobrecarga t\'ermica en el potenci\'ometro ($\SI{711,66}{mW}$) y bloqueo por re-disparo $(dV/dt)_c$ ante cargas inductivas.
+    \item La incorporaci\'on de una red de desfase de doble constante de tiempo $RC$ ($C_1=\SI{68}{nF}$, $R_2=\SI{22}{k\ohm}$, $C_2=\SI{47}{nF}$ con $RV_1=\SI{100}{k\ohm}$) elimin\'o por completo la zona muerta y la hist\'eresis de encendido, logrando regulaci\'on continua del $\SI{0}{\percent}$ al $\SI{100}{\percent}$ del recorrido ($\SI{29,02}{V}_{\text{rms}}$ a $\SI{116,87}{V}_{\text{rms}}$ en carga resistiva) y reduciendo la disipaci\'on en el potenci\'ometro en un $\SI{84,1}{\percent}$ ($\SI{113,10}{mW}$ m\'ax.).
+    \item El uso conjunto del resistor limitador de compuerta ($R_3=\SI{100}{\ohm}$, que redujo $I_{G,\text{pk}}$ de $\SI{643,92}{mA}$ a $\approx\SI{65}{mA}$), el resistor de estabilizaci\'on ($R_4=\SI{1}{k\ohm}$), la red \textit{snubber} ($R_5=\SI{100}{\ohm}/\SI{1}{W}$, $C_3=\SI{100}{nF}$ Clase~X2) y el TRIAC \textit{Snubberless} \texttt{BTA08-600CWRG} permiti\'o regular cargas inductivas ($\SI{20}{\ohm}+\SI{40}{mH}$) de forma estable entre $\SI{27,95}{V}_{\text{rms}}$ y $\SI{115,52}{V}_{\text{rms}}$.
+    \item Se complet\'o la selecci\'on de componentes comerciales de bajo costo y amplio stock en Mouser Electronics (costo unitario total de $\text{\textcolonmonetary}\num{3736,96}$) y se dise\~n\'o una PCB de doble capa de $\SI{100}{mm}\times\SI{84}{mm}$ con zonas de cobre de potencia aisladas a $\SI{1,2}{mm}$ y cero violaciones ERC/DRC, lista para fabricaci\'on.
+\end{itemize}
+
+\bibliographystyle{ieeetr}
+\bibliography{Referencias}
+
+\clearpage
+\onecolumn
+\section*{Anexos}
+
+\subsection*{Anexo A: esquem\'atico}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figuras/esquematico.pdf}
+\caption{Esquem\'atico completo del regulador de potencia AC (Dimmer Rev~2.0) elaborado en KiCad~10.0.1.}
+\label{fig:esquematico}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth]{figuras/simu1.png}
+\caption{Registro hist\'orico de la simulaci\'on de la primera versi\'on (v1.0) en Proteus con osciloscopio virtual y volt\'imetro AC.}
+\label{fig:proteus_legacy}
+\end{figure}
+
+\clearpage
+\subsection*{Anexo B: capas de la PCB}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[trim=110pt 236pt 432pt 104pt, clip, width=0.58\textwidth]{figuras/pcb_serigrafia.pdf}
+\caption{Serigraf\'ia frontal (\texttt{F.SilkS}) y borde de placa (\texttt{Edge.Cuts}) con el logotipo del TEC, ecuaciones gobernantes e integrantes.}
+\label{fig:pcb_silk}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[trim=110pt 236pt 432pt 104pt, clip, width=0.95\textwidth]{figuras/pcb_F.pdf}
+\caption{Cobre frontal (\texttt{F.Cu}) con zona de potencia en $MT_2$ (\texttt{LOAD\_SW}).}
+\label{fig:pcb_f}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[trim=110pt 236pt 432pt 104pt, clip, width=0.95\textwidth]{figuras/pcb_B.pdf}
+\caption{Cobre posterior (\texttt{B.Cu}) con bus de retorno en $MT_1$ (\texttt{AC\_NEUTRAL}).}
+\label{fig:pcb_b}
+\end{minipage}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,383 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{siunitx} % Para unidades SI
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\usepackage[spanish]{babel}
+\begin{document}
+
+\title{Procesamiento Electrónico de Potencia \\ \large Proyecto 1: Desarrollo de un dimmer para una carga inductiva}
+
+\author{
+    \IEEEauthorblockN{Maickol A. Fernández Obando}
+    \IEEEauthorblockA{
+        \textit{Escuela de Ingeniería Electrónica}\\
+        Tecnológico de Costa Rica\\
+        Campus San Carlos\\
+        2019007336\\ % Numero de carné
+        unknownhuman@estudiantec.cr
+    }
+    \and
+    \IEEEauthorblockN{Vladimir Morera González}
+    \IEEEauthorblockA{
+        \textit{Escuela de Ingeniería Electrónica}\\
+        Tecnológico de Costa Rica\\
+        Campus San Carlos\\
+        2019152870\\ % Numero de carné
+        vlachogonzalez@estudiantec.cr
+    }
+    \and
+    \IEEEauthorblockN{Jordi Pérez Barquero}
+    \IEEEauthorblockA{
+        \textit{Escuela de Ingeniería Electrónica}\\
+        Tecnológico de Costa Rica\\
+        Campus San Carlos\\
+        2019161856\\ % Numero de carné
+        jordiperezb@estudiantec.cr
+    }
+    \and
+    \IEEEauthorblockN{Pablo José Navarro Robles}
+    \IEEEauthorblockA{
+        \textit{Escuela de Ingeniería Electrónica}\\
+        Tecnológico de Costa Rica\\
+        Campus San Carlos\\
+        2019049600\\ % Numero de carné
+        pablonavarobles0102@estudiantec.cr
+    }
+}
+
+\maketitle
+
+%\begin{abstract}
+%This document is a model and instructions for \LaTeX.
+%This and the IEEEtran.cls file define the components of your paper [title, text, heads, etc.]. *CRITICAL: Do Not Use Symbols, Special Characters, Footnotes, 
+%or Math in Paper Title or Abstract.
+%\end{abstract}
+
+%\begin{IEEEkeywords}
+%component, formatting, style, styling, insert
+%\end{IEEEkeywords}
+
+\section{Introducción}
+El presente proyecto, enmarcado dentro de las actividades evaluativas del curso, se centra en el diseño y la implementación de un dimmer o atenuador electrónico utilizando tiristores, con el objetivo de regular la intensidad luminosa y la velocidad de ventiladores, representando así una aplicación práctica directa de los conceptos y técnicas estudiadas.
+
+
+\section{Palabras Clave}
+\begin{IEEEkeywords}
+DIAC, TRIAC, DIMMER, CARGA INDUCTIVA.
+\end{IEEEkeywords}
+
+\section{Marco Teórico}
+\subsection{Introducción a los Componentes de Estado Sólido}
+
+Los dispositivos de estado sólido, como los DIACs y TRIACs, juegan un papel crucial en el control de potencia electrónica debido a su capacidad para manejar altas corrientes y tensiones. Estos componentes son esenciales en aplicaciones de control de potencia AC, como el ajuste de intensidad luminosa (\textit{dimming}) y el control de velocidad de motores.
+
+\subsection{DIAC (Diodo para Corriente Alterna)}
+
+El DIAC es un dispositivo semiconductor de tres capas que actúa como un interruptor de corriente bidireccional. No tiene polaridad, lo que significa que puede conducir la corriente en ambas direcciones una vez que el voltaje aplicado supera su voltaje de disparo, y deja de conducir cuando la corriente cae por debajo de un cierto umbral. Este comportamiento lo hace ideal como dispositivo de disparo o activación en circuitos de control de potencia, especialmente en combinación con TRIACs[1].
+
+\begin{figure}
+\centering
+\includegraphics[width=0.5\linewidth]{DIAC.jpg}
+\caption{\label{fig:diac}Símbolo del DIAC.}
+\end{figure}
+
+
+\subsection{Características Principales}
+
+\begin{itemize}
+    \item \textbf{Voltaje de Disparo:} El DIAC conduce cuando el voltaje entre sus terminales supera un valor específico, conocido como voltaje de disparo.
+    \item \textbf{Bidireccionalidad:} Capacidad de conducir corriente en ambos sentidos.
+    \item \textbf{Aplicaciones:} Utilizado comúnmente para activar TRIACs en controles de iluminación y motores.
+\end{itemize}
+
+\subsection{TRIAC (Triodo para Corriente Alterna)}
+
+El TRIAC es un dispositivo semiconductor de cinco capas que permite el control de corriente en ambas direcciones. Se caracteriza por tener tres terminales: ánodo, cátodo y puerta. La corriente de puerta controla la conducción del dispositivo, permitiendo el paso de corriente entre ánodo y cátodo. Esta capacidad de controlar el flujo de corriente en ambas direcciones de la onda AC lo hace sumamente útil en aplicaciones de control de potencia[2].
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth]{TRIAC.png}
+\caption{\label{fig:triac}Símbolo del TRIAC.}
+\end{figure}
+
+\subsection{Características Principales}
+
+\begin{itemize}
+    \item \textbf{Control por Corriente de Puerta:} La activación del TRIAC se logra aplicando una pequeña corriente a su terminal de puerta.
+    \item \textbf{Conducción Bidireccional:} Puede controlar la corriente en ambas direcciones, haciéndolo ideal para aplicaciones AC.
+    \item \textbf{Aplicaciones:} Ampliamente usado en controles de iluminación, reguladores de velocidad para motores eléctricos y sistemas de calefacción.
+\end{itemize}
+
+\subsection{Aplicaciones Comunes}
+
+La combinación de DIACs y TRIACs se utiliza frecuentemente para crear controladores de potencia eficientes y de bajo costo. Un ejemplo común es el dimmer de luz, donde el DIAC se utiliza para proporcionar un disparo preciso al TRIAC, permitiendo un control suave sobre la intensidad de la luz. Esta configuración también se aplica en el control de velocidad de motores AC, donde la fase de la onda AC controlada por el TRIAC determina la velocidad del motor.
+
+\subsection{Ventajas y Limitaciones}
+
+La principal ventaja de usar DIACs y TRIACs es su capacidad para controlar altas potencias de manera eficiente y con componentes de bajo costo. Sin embargo, una limitación importante es su sensibilidad a las variaciones rápidas de voltaje (\textit{dv/dt}), que puede causar disparos no deseados. Por ello, se recomienda el uso de circuitos de protección adecuados.
+
+\section{Análisis matemático del circuito}
+\subsection{Análisis circuito RC}
+El circuito de un dimmer, esta representado en la figura \ref{fig:dimmer}, el cual, a partir de allí, se empieza a analizar matematicamente.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth]{cmain.png}
+\caption{\label{fig:dimmer}Circuito de un dimmer.}
+\end{figure}
+
+Primeramente, se debe analizar el circuito RC donde se desprecia el TRIAC y el DIAC.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\linewidth]{c1.png}
+\caption{\label{fig:rc}Circuito RC del dimmer.}
+\end{figure}
+Analizando la figura \ref{fig:rc}, Se procede a calcular $V_c$ y la corriente que definiremos como $I$. Además, analizaremos el primer caso con el potenciómetro \textit{"seteado"} en $0\,\Omega$ a una frecuencia de $60\,Hz$.
+Además, se escogen las siguientes dimensiones fisicas para los componentes:
+\begin{align*}
+R_L &= 20\,\Omega \\
+P_1 &= 0\,\Omega \\
+R_1 &= 2.6\,k\Omega \\
+C &= 1\,\mu F
+\end{align*}
+
+Una vez definidas las variables, se procede a calcular la impedancia total $Z_t$. La impedancia total de un circuito que incluye resistencias ($R$), inductancias ($L$) y capacitancias ($C$) puede calcularse utilizando la fórmula:
+
+\begin{equation}
+\label{eq:impedancia_total}
+Z_t = 20\,\Omega + 0\,\Omega + 2.6\,k\Omega + \frac{1}{j 2\pi 60\,\text{Hz} \cdot 1\,\mu F}
+\end{equation}
+
+La ecuación (\ref{eq:impedancia_total}) nos da como resultado el siguiente fasor:
+
+\begin{equation}
+\label{eq:fasor_total_minimo}
+Z_t = 3728 \angle 45^\circ \, \Omega  
+\end{equation}
+
+Por Ley de Ohm, calculamos la corriente \(I\):
+\begin{equation}
+I = \frac{V_s}{Z_t} = \frac{120\sqrt{2}\angle 0^\circ}{3728\angle 45^\circ} \approx 0.046\angle 45.35^\circ \, \text{A}
+\end{equation}
+
+Luego, calculamos el voltaje en el capacitor \(V_c\) y en la resistencia de carga \(V_{RL}\):
+
+\begin{equation}
+V_c = I \cdot Z_c = 120.74\angle -44.65^\circ \, \text{V}
+\end{equation}
+
+\begin{equation}
+V_{RL} = I \cdot R_L = 0.91\angle 45^\circ \, \text{V}
+\end{equation}
+
+Una vez calculada la corriente y los voltajes cuando el potenciómetro es igual a \(0\,\Omega\), ahora se procede a realizar los mismos cálculos, pero con el potenciómetro en su máximo valor, es decir, \(14.1\,k\Omega\), esto nos da los siguientes resultados:
+
+La impedancia total \(Z_t\) se calcula como:
+\begin{equation}
+Z_t = 20\,\Omega + 14.1\,k\Omega + 2.6\,k\Omega - 2652.58j = 1629\angle -9.01^\circ \, \Omega
+\end{equation}
+
+La corriente \(I\) resultante de aplicar la ley de Ohm (\(I = \frac{V_s}{Z_t}\)) es:
+\begin{equation}
+I = 0.01\angle 9.01^\circ \, \text{A}
+\end{equation}
+
+El voltaje en el capacitor \(V_c\), calculado como \(I \cdot Z_c\), es:
+\begin{equation}
+V_c = 26.59\angle -80^\circ \, \text{V}
+\end{equation}
+
+Finalmente, el voltaje en la resistencia de carga \(V_{RL}\), obtenido como \(I \cdot R_L\), es:
+\begin{equation}
+V_{RL} = 0.2\angle 9.01^\circ \, \text{V}
+\end{equation}
+\subsection{Análisis del circuito con DIAC y TRIAC}
+Una vez realizado el análisis RC, se procede a realizar el análisis desde el punto de vista de los semiconductores, en este caso el DIAC y el TRIAC.
+Para empezar, se debe tomar en cuenta que el DIAC D-23 empieza a conducir corriente una vez que alcance 32V de tensión, por lo cual, basado en este dato, se construye el análisis.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\linewidth]{c2.png}
+    \caption{Circuito de semiconductores}
+    \label{fig:c2}
+\end{figure}
+Analizando, el circuito de la figura \ref{fig:c2}, se puede deducir que podemos despreciar el voltaje del TRIAC y, además, el DIAC al alcanzar los 32V, se comporta, prácticamente, como un corto, por lo tanto, se genera la nueva representación en la figura \ref{fig:c3}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{c3.png}
+    \caption{Circuito de semiconductores simplificado}
+    \label{fig:c3}
+\end{figure}
+\newpage
+Una vez hechos estos análisis, se procede a calcular \(I_{\text{max}}\) y \(Z_t\):
+
+\begin{equation}
+I_{\text{max}} = \frac{\text{Trigger Voltage}}{\text{ABS}(Z_c)} = \frac{32\,\text{V}}{2652.58\,\Omega} = 0.012\,\text{A}
+\end{equation}
+
+\begin{equation}
+Z_t = \frac{V_s}{I_{\text{max}}} = \frac{120\sqrt{2}}{0.012} = 14.1\,k\Omega
+\end{equation}
+
+Se procede a despejar el valor del potenciómetro de la magnitud de \(Z_t\), para luego calcular el fasor de \(Z_t\):
+
+
+La impedancia total \(Z_t\) se calcula con la fórmula:
+\begin{equation}
+Z_t = \sqrt{R^2 + Z_c^2}
+\end{equation}
+Donde \(R\) es la suma de las resistencias y \(Z_c\) es la impedancia del capacitor. Así, \(Z_t\) también puede expresarse como:
+\begin{equation}
+Z_t = \sqrt{(R_L + R_1 + P_1)^2 + Z_c^2}
+\end{equation}
+Entonces, despejando \(P_1\), tenemos:
+\begin{equation}
+P_1 = \sqrt{Z_t^2 - Z_c^2} - R_1 - R_L
+\end{equation}
+Sustituyendo los valores conocidos:
+\begin{equation}
+P_1 = \sqrt{(14.1\,k\Omega)^2 - (2652.58\,\Omega)^2} - 2.6\,k\Omega - 20\,\Omega
+\end{equation}
+Finalmente, obtenemos:
+\begin{equation}
+P_1 = 11228.24\,\Omega
+\end{equation}
+Una vez calculado el valor de \(P_1\), se puede calcular el fasor de \(Z_t\):
+\begin{equation}
+Z_t = 11.2\,k\Omega + 20\,\Omega + 2.6\,k\Omega - 2652.58j\,\Omega
+\end{equation}
+Lo que nos da como resultado:
+\begin{equation}
+Z_t = 14072\angle -10.86^\circ\,\Omega
+\end{equation}
+
+\subsection{Ángulos de trigger}
+
+Una vez obtenidos estos datos, procedemos a calcular el ángulo de conducción mínima:
+\begin{equation}
+I_{\text{max}} = \frac{V_s}{Z_t} = \frac{120\sqrt{2}}{14072\angle -10.86^\circ} \, \text{A}
+\end{equation}
+
+Calculamos \(V_{c\text{max}}\) como sigue:
+\begin{equation}
+V_{c\text{max}} = I_{\text{max}} \cdot Z_c = 0.012\angle 10.86^\circ \, \text{A} \cdot 2652.58j \, \Omega
+\end{equation}
+Finalmente, obtenemos:
+\begin{equation}
+\label{eq:max_angle}
+V_{c\text{max}} = 31.98 \angle 100.87^\circ \, \text{V}
+\end{equation}
+Como se puede observar de la ecuación \ref{eq:max_angle}, el ángulo donde la carga inductiva recibirá menos corriente es en \(100.87^\circ\).
+
+Para calcular el ángulo de conducción máxima, utilizaremos el \(\tau\):
+\begin{equation}
+\tau = R \cdot C = (20\,\Omega + 0\,\Omega + 2.6\,k\Omega) \cdot 1\,\mu F = 2.62\,ms
+\end{equation}
+
+El ángulo se obtiene de la siguiente manera:
+\begin{equation}
+\label{eq:min_angle}
+\theta = 2\pi f \tau = 2\pi \cdot 60\,Hz \cdot 2.62\,ms = 0.98\,rad = 56.59^\circ
+\end{equation}
+
+Los resultados obtenidos en las ecuaciones \ref{eq:max_angle} y \ref{eq:min_angle} se reflejan en las gráficas de las figuras \ref{fig:max} y \ref{fig:min}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{max.png}
+    \caption{Ángulo donde el consumo de potencia es mínimo}
+    \label{fig:max}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{min.png}
+    \caption{Ángulo donde el consumo de potencia es máximo}
+    \label{fig:min}
+\end{figure}
+
+
+
+
+
+
+\section{Diseño del circuito}
+
+Una vez obtenido la valores correspondientes de cada componente se procede a la simulación con la ayuda de la aplicación Proteus, apreciándose en la figura h. En la fuente sinusoidal se utiliza un voltaje de 120Vrms y una frecuencia de 60Hz.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{simu1.png}
+    \caption{Simulación del circuito en Proteus}
+    \label{fig:enter-label}
+\end{figure}
+
+Seguidamente se realiza la comprobación del funcionamiento del circuito con ayuda de voltímetros y osciloscopio, variando el potenciómetro su máximo y  su mínimo. Queda aclarar que al utilizar el voltímetro en Proteus este muestra el voltaje efectivo por lo cual 120Vrms equivalen a 84.5v efectivos y 85Vrms equivalen a 60v efectivos, esto con ayuda de la ecuación:
+\begin{equation}
+V_{\text{rms}} = \frac{V_{\text{pico}}}{\sqrt{2}}.
+\end{equation}
+
+\subsection{Voltaje y gráfica con potenciómetro al máximo}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{simu2.png}
+    \caption{Voltaje con potenciómetro al 100}
+    \label{fig:enter-label}
+\end{figure}
+
+Se logra observar que se generó un votaje de salida de 84.5V lo que equivalen a unos 119.47Vrms
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{grafica1.png}
+    \caption{Onda con Potenciómetro al 100}
+    \label{fig:enter-label}
+\end{figure}
+\newpage
+\subsection{Voltaje y gráfica con potenciómetro al mínimo}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{simupote0V.png}
+    \caption{Voltaje con potenciómetro al 0}
+    \label{fig:enter-label}
+\end{figure}
+
+Se logra observar que se generó un votaje de salida de 60V eficaces lo que equivalen a unos 84.85Vrms
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{grafica2.png}
+    \caption{Onda con Potenciómetro al 0}
+    \label{fig:enter-label}
+\end{figure}
+
+Cuando el potenciómetro está al 100, el voltaje de salida alcanza aproximadamente 119.47 voltios, mientras que al 0 del potenciómetro, el voltaje de salida es de aproximadamente 84.85 voltios. Esta variación en el voltaje de salida se debe al control de la fase de la señal de corriente alterna proporcionada por el circuito del dimmer.
+
+Al ajustar el potenciómetro, se modifica la cantidad de energía que se permite pasar a través del circuito, lo que a su vez altera la amplitud de la señal de salida. Esto resulta en una regulación efectiva del brillo del bombillo conectado al dimmer, lo que proporciona control sobre la intensidad luminosa de la lámpara o el dispositivo conectado.
+
+\section{Conclusión}
+El diseño e implementación de un dimmer electrónico utilizando tiristores como DIACs y TRIACs representa una aplicación práctica directa de los conceptos y técnicas estudiadas en el curso de control de potencia electrónica. Estos dispositivos de estado sólido juegan un papel crucial en el control de potencia AC, permitiendo regular la intensidad luminosa en lámparas o la velocidad de motores de manera eficiente y de bajo costo.
+
+La combinación de DIACs y TRIACs ofrece un método efectivo para controlar la fase de la onda AC, lo que resulta en una regulación suave y precisa de la potencia entregada a los dispositivos conectados. Este enfoque no solo proporciona flexibilidad en el ajuste de la intensidad luminosa o la velocidad del motor, sino que también contribuye a la eficiencia energética al adaptar el consumo de energía a las necesidades específicas en cada momento.
+
+En resumen, el proyecto demuestra cómo la aplicación de los principios de control de potencia electrónica a través de dispositivos como los DIACs y TRIACs puede generar soluciones prácticas y funcionales para la regulación de la potencia AC en diversas aplicaciones, desde la iluminación hasta el control de motores, contribuyendo así a la optimización de recursos y al desarrollo de sistemas más eficientes y versátiles.
+
+\section{Referencias}
+
+[1] R. Erick, «DIAC: Características y Funcionamiento,» 4 enero 2021. [En línea]. Available: https://transistores.info/diac-caracteristicas-y-funcionamiento/.
+
+[2] R. Erick, «TRIAC: Características y Funcionamiento,» 4 enero 2021. [En línea]. Available: https://transistores.info/triac-caracteristicas-y-funcionamiento/.
+
+
+\end{document}

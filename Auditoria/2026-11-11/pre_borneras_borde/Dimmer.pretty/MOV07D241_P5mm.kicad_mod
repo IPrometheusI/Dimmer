@@ -1,0 +1,121 @@
+(footprint "MOV07D241_P5mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Bourns MOV-07D241K; datasheet dimensions: P5mm, lead offset 1.9mm typ, D9mm max, thickness3.6mm max; MPN suffix C must be confirmed")
+	(property "Reference" ""
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "eae728d0-b5a9-4227-8f3e-f0ed3a33aeb9")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "0d58f593-f81e-4fb4-bcd6-1ebc498e211b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4d53476e-51b9-4871-a810-04d28c35f6b4")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0f47420c-2584-464a-a191-dd8b705d8474")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.15 -1)
+		(end 7.15 -1)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "405400b7-72d1-4863-a232-a90c73a232b5")
+	)
+	(fp_line
+		(start -2.15 2.9)
+		(end 7.15 2.9)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "460a6ef6-9da3-4e27-878e-ebe2fe806985")
+	)
+	(fp_rect
+		(start -2.3 -1.1)
+		(end 7.3 3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "71af752c-bd4b-4f1c-8fb9-4dce550dba74")
+	)
+	(fp_rect
+		(start -2 -0.85)
+		(end 7 2.75)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "28498eba-9533-42bb-9a5a-b531e0f85afd")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2 2)
+		(drill 1.2)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "0ee78aa5-7e8f-4930-8451-b6a55cc6fc2d")
+	)
+	(pad "2" thru_hole circle
+		(at 5 1.9)
+		(size 2 2)
+		(drill 1.2)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "8a8d0194-9e66-498f-89e5-be496f4e627e")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Varistor.3dshapes/RV_Disc_D9mm_W3.8mm_P5mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

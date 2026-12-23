@@ -1,0 +1,112 @@
+(footprint "Littelfuse_392"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Littelfuse 392 TE5; 8.5 x 4.0mm body, 5.08mm pitch. Original spurious 0.01mm offset removed.")
+	(property "Reference" ""
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "43da3a5d-4ef2-4405-a06b-d5cec31776d6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "27dea630-43e4-40ca-801f-d8cf8ff0c35c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8c9a0a4f-9ec8-4e6a-8739-8cae91f90a8e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fb33837b-4a96-4a8f-a445-0445cd9d5319")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.86 -2.15)
+		(end 6.94 2.15)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "6b6e6a66-dc72-444e-aba7-d9adef0c4587")
+	)
+	(fp_rect
+		(start -1.96 -2.25)
+		(end 7.04 2.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "d6edf95d-dafd-4436-966a-5433286b385e")
+	)
+	(fp_rect
+		(start -1.71 -2)
+		(end 6.79 2)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "f935931e-bf27-4d9d-aff1-9f95ea1bac78")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2.4 2.4)
+		(drill 1)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "887b746b-1645-403f-b29c-12260183043b")
+	)
+	(pad "2" thru_hole circle
+		(at 5.08 0)
+		(size 2.4 2.4)
+		(drill 1)
+		(layers "*.Cu")
+		(remove_unused_layers no)
+		(uuid "52904e2f-c39a-4c78-ada4-4f5de02186c6")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dmodels/39215000000.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

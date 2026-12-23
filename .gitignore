@@ -1,0 +1,48 @@
+# Archivos locales de macOS y Windows
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Auxiliares de LaTeX
+*.aux
+*.bbl
+*.blg
+*.out
+*.synctex.gz
+/paper/*.log
+/v2/paper/*.log
+/v2/paper/out.txt
+
+# KiCad: archivos locales y respaldos
+*.kicad_prl
+*-backups/
+.mcp-backups/
+.history/
+_autosave-*
+*.kicad_*-bak
+fp-info-cache
+*.lck
+
+# Contiene una clave privada de la API de Mouser: no publicar
+/Simulaciones/mouser_search.py
+/Simulaciones/mouser_results.json
+
+# Material de terceros sin licencia para redistribuirlo: solo en la copia local
+/Datasheets/
+/Compras/potenciometro_panel_2026-11-11/
+/KiCad/3dmodels/*.stp
+/Auditoria/2026-11-11/ptn15_plano.png
+/Auditoria/2026-11-11/tb009_plano.png
+
+# Cachés locales de Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Salidas interactivas de SPICE
+*.raw
+*.prn
+
+# Configuración local de Claude Code
+.claude/settings.local.json

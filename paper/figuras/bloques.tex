@@ -1,0 +1,41 @@
+% Diagrama de bloques del sistema Dimmer AC (Rev 2.0). Ancho: una columna (IEEE).
+\documentclass[border=2pt]{standalone}
+\input{preamble.tex}
+\tikzset{
+  bloque/.style={draw, line width=0.5pt, rounded corners=1.5pt, align=center, font=\scriptsize, fill=gray!6, inner sep=2pt},
+  entrada/.style={bloque, fill=cbSky!18, minimum width=16mm, minimum height=9.5mm},
+  prot/.style={bloque, fill=cbOrange!15, minimum width=17mm, minimum height=9.5mm},
+  control/.style={bloque, fill=cbBlue!12, minimum width=22mm, minimum height=9.5mm},
+  potencia/.style={bloque, fill=cbGreen!14, minimum width=22mm, minimum height=9.5mm},
+  carga/.style={bloque, fill=cbVermillion!15, minimum width=16mm, minimum height=9.5mm},
+  bus/.style={-{Stealth[length=1.4mm]}, line width=0.55pt},
+  et/.style={font=\tiny, align=center},
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  % Fila superior: Flujo de potencia AC
+  \node[entrada] (red) at (0,15) {Red AC\\$\SI{120}{V}_{\text{rms}}$, $\SI{60}{Hz}$};
+  \node[prot] (prot) at (22,15) {Protecci\'on\\$F_1$ ($\SI{5}{A}$), $RV_2$};
+  \node[potencia] (triac) at (50,15) {Conmutaci\'on TRIAC\\$U_1$ (\texttt{BTA08-600CW})};
+  \node[carga] (carga) at (78,15) {Carga AC\\$R_L + j\omega L_L$};
+
+  % Fila inferior: Lazos de desfase RC, disparo DIAC y Snubber
+  \node[control] (rc) at (22,0) {Doble Red $RC$\\$R_1, RV_1, C_1, R_2, C_2$};
+  \node[control] (diac) at (50,0) {Disparo DIAC\\$D_1$ (\texttt{DB3}), $R_3, R_4$};
+  \node[prot, minimum width=16mm, minimum height=9.5mm] (snub) at (78,0) {Red Snubber\\$R_5, C_3$ ($dV/dt$)};
+
+  % Conexiones principales
+  \draw[bus] (red.east) -- (prot.west);
+  \draw[bus] (prot.east) -- node[et, above=0.4mm, pos=0.62]{L\'inea} (triac.west);
+  \draw[bus] (triac.east) -- node[et, above=0.4mm]{$v_L(t)$} (carga.west);
+
+  % Derivacion a red RC y disparo
+  \draw[bus] (33.5,15) -- (33.5,7.8) -| (rc.north);
+  \draw[bus] (rc.east) -- node[et, above=0.4mm]{$v_{C2}(t)$} (diac.west);
+  \draw[bus] (diac.north) -- node[et, right=0.4mm]{$i_G(t)$} (triac.south);
+
+  % Red Snubber en paralelo con MT2-MT1
+  \draw[{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}, line width=0.55pt, cbVermillion!85!black]
+    (triac.south east) -- (snub.north west);
+\end{tikzpicture}
+\end{document}

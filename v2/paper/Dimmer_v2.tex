@@ -1,0 +1,257 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-noshorthands,es-lcroman]{babel}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,microtype,cite}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,},per-mode=symbol,group-minimum-digits=5,group-separator={\,},range-phrase={ a }}
+\usepackage[american]{circuitikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17,/pgf/number format/use comma,/pgf/number format/1000 sep={},
+  every axis/.append style={font=\footnotesize,line width=0.5pt,grid=major,
+  grid style={gray!25,line width=0.3pt},tick align=outside,tick pos=left,
+  legend style={font=\scriptsize,draw=gray!50,fill=white,cells={anchor=west}}}}
+\definecolor{azul}{RGB}{31,94,168}
+\definecolor{naranja}{RGB}{208,92,20}
+\definecolor{verde}{RGB}{38,130,80}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Dimmer de 120 V y 300 W sin histéresis con TRIAC y red RC doble},
+  pdfauthor={Maickol A. Fernández Obando, Vladimir Morera González, Jordi Pérez Barquero, Pablo José Navarro Robles}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+\title{Dimmer de 120~V y 300~W sin Histéresis\\con TRIAC y Red RC Doble}
+\author{\IEEEauthorblockN{Maickol A. Fernández Obando}
+\IEEEauthorblockA{\textit{Escuela de Ingeniería Electrónica}\\\textit{Tecnológico de Costa Rica}\\Campus San Carlos\\unknownhuman@estudiantec.cr\\[2mm]}
+\IEEEauthorblockN{Jordi Pérez Barquero}
+\IEEEauthorblockA{\textit{Escuela de Ingeniería Electrónica}\\\textit{Tecnológico de Costa Rica}\\Campus San Carlos\\jordiperezb@estudiantec.cr}
+\and
+\IEEEauthorblockN{Vladimir Morera González}
+\IEEEauthorblockA{\textit{Escuela de Ingeniería Electrónica}\\\textit{Tecnológico de Costa Rica}\\Campus San Carlos\\vlachogonzalez@estudiantec.cr\\[2mm]}
+\IEEEauthorblockN{Pablo José Navarro Robles}
+\IEEEauthorblockA{\textit{Escuela de Ingeniería Electrónica}\\\textit{Tecnológico de Costa Rica}\\Campus San Carlos\\pablonavarobles0102@estudiantec.cr}}
+\maketitle
+
+\begin{abstract}
+Se presenta el diseño de un regulador de potencia por control de fase para la red de \qty{120}{\volt} y \qty{60}{\hertz}, con un TRIAC, un DIAC y un potenciómetro. Una segunda red RC elimina la histéresis del circuito de una sola constante de tiempo, y un TRIAC de compuerta sensible asegura el disparo aun con el DIAC más débil. En simulación regula de \qtyrange{31}{113}{\volt} eficaces una carga de \qty{300}{\watt} en todo el giro de la perilla. El diseño se validó en ngspice con 792 comprobaciones, que incluyen tolerancias, cargas inductivas, sobretensiones y temperatura, y se llevó a una placa de \qtyproduct{64 x 50}{\milli\metre} con carcasa impresa. La placa aún no se ha fabricado ni medido.
+\end{abstract}
+\begin{IEEEkeywords}
+control de fase, DIAC, dimmer, histéresis, ngspice, \textit{snubber}, TRIAC
+\end{IEEEkeywords}
+
+\section{Introducción}
+Un regulador por control de fase conecta la carga solo durante una parte de cada semiciclo de la red. El interruptor es un TRIAC, que se dispara con un pulso y se apaga solo cuando la corriente pasa por cero~\cite{mohan}. Como el TRIAC está abierto o cerrado, casi no disipa potencia, a diferencia de una resistencia en serie.
+
+El circuito más simple usa una red RC y un DIAC. Tiene un defecto conocido: al subir la perilla, la lámpara enciende de golpe, y para apagarla hay que bajar más allá de ese punto. La primera versión de este proyecto, hecha para un curso, lo muestra con claridad en la simulación. Este trabajo la rediseña hasta una placa lista para fabricar, con estas condiciones: \qty{300}{\watt}, piezas de inserción con existencias, protección contra fallas y ningún ajuste interno. Los aportes son:
+\begin{itemize}
+\item una red RC doble sin zona muerta ni histéresis dentro del recorrido, con piezas típicas;
+\item la selección del TRIAC a partir del pulso real que entrega el DIAC;
+\item una validación automática que también compara el circuito simulado con el esquemático de fabricación;
+\item una placa y una carcasa pensadas para trabajar unidas a la red.
+\end{itemize}
+
+\section{Diseño del circuito}
+La Fig.~\ref{fig:circuito} muestra el circuito. El TRIAC va en la fase y la carga queda entre el TRIAC y el neutro.
+
+\begin{figure*}[!t]
+\centering
+\begin{circuitikz}[scale=0.8,transform shape,line width=0.5pt,font=\footnotesize]
+\ctikzset{bipoles/length=0.95cm}
+\draw (-3.4,0) node[left]{Fase} to[fuse,l=$F_1$,a=\qty{3,15}{\ampere},o-] (-0.9,0) node[circ]{} -- (13.6,0);
+\draw (-0.9,0) to[varistor,l=$R_{V2}$] (-0.9,4.6); \draw (-3.4,4.6) node[left]{Neutro} to[short,o-] (-0.9,4.6) node[circ]{} -- (-0.9,5.6) -- (15.8,5.6);
+\draw (1.4,4.6) to[R,l_=$R_1$,a^=\qty{10}{\kilo\ohm}] (1.4,3.2) to[pR,n=P,l_=$R_{V1}$] (1.4,1.7) -- (1.4,1.5); \node[left] at (1.0,2.0) {\qty{100}{\kilo\ohm}};
+\draw (P.wiper) -- ++(0.35,0) coordinate (w) -- (w |- 0,1.5) node[circ]{};
+\draw (1.4,1.5) -- (3.4,1.5) node[circ]{} to[C,l=$C_1$,a=\qty{47}{\nano\farad}] (3.4,0) node[circ]{};
+\draw (3.4,1.5) to[R,l=$R_2$,a=\qty{39}{\kilo\ohm}] (5.6,1.5) node[circ]{} to[C,l=$C_2$,a=\qty{47}{\nano\farad}] (5.6,0) node[circ]{};
+\draw (5.6,1.5) to[biD,l=$D_1$ (DB3)] (7.7,1.5) to[R,l=$R_3$,a=\qty{100}{\ohm}] (9.6,1.5) node[circ]{} to[R,l_=$R_4$,a^=\qty{1}{\kilo\ohm}] (9.6,0) node[circ]{};
+\draw (11.6,4.6) node[circ]{} to[Tr,n=T,mirror] (11.6,0) node[circ]{}; \draw (9.6,1.5) -| (T.G); \node[right] at (12.0,2.3) {$U_1$};
+\draw (1.4,4.6) -- (15.8,4.6); \draw (13.6,4.6) node[circ]{} to[R,l=$R_5$,a=\qty{100}{\ohm}] (13.6,2.3) to[C,l=$C_3$,a=\qty{100}{\nano\farad}] (13.6,0);
+\draw (15.8,4.6) to[generic,l_=Carga] (15.8,5.6);
+\node[azul,above] at (7.4,4.6) {CARGA};
+\end{circuitikz}
+\caption{Circuito del dimmer. $U_1$ es un BTA08-600SW. $R_{V1}$ va en la tapa de la carcasa; todo el circuito está unido a la red.}\label{fig:circuito}
+\end{figure*}
+
+\subsection{Ángulo de disparo y tensión}
+Con un ángulo de disparo $\alpha$, la tensión eficaz en una carga resistiva es
+\begin{equation}
+V_{RMS}=V_{red}\sqrt{1-\frac{\alpha}{\pi}+\frac{\sin 2\alpha}{2\pi}}.\label{eq:vrms}
+\end{equation}
+En la simulación, $\alpha$ va de \ang{46,7} a \ang{139,1}. La ecuación da \qty{113,8}{\volt} y \qty{31,7}{\volt}; la simulación, \qty{112,9}{\volt} y \qty{31,3}{\volt}. La diferencia, menor del \qty{2}{\percent}, se debe sobre todo a la caída del TRIAC.
+
+\subsection{Red RC doble}
+$C_1$ se carga a través de $R_1$ y $R_{V1}$, y $C_2$ a través de $R_2$. Cuando $C_2$ alcanza la tensión de ruptura del DIAC, entre \qtyrange{28}{36}{\volt}~\cite{db3}, este conduce y descarga parte de $C_2$ en la compuerta. En un circuito de una sola red, esa pérdida adelanta el disparo siguiente y causa la histéresis. Aquí $C_1$ repone la carga de $C_2$ a través de $R_2$, y los ciclos siguientes se parecen al primero.
+
+$R_1$ protege al potenciómetro. Con la perilla al máximo, toda la corriente pasa por un tramo muy corto de la pista, cuyo límite es
+\begin{equation}
+I_{max}=\sqrt{\frac{P_{RV1}}{R_{RV1}}}.
+\end{equation}
+Para una pieza de \qty{0,6}{\watt} a \qty{40}{\celsius}~\cite{tocos}, reducida a \qty{0,47}{\watt} con \qty{50}{\celsius} dentro de la caja, son \qty{2,16}{\milli\ampere}. Con \qty{10}{\kilo\ohm} circulan \qty{2,04}{\milli\ampere}. Los \qty{2,2}{\kilo\ohm} de la revisión anterior daban más tensión máxima, pero sobrepasaban ese límite.
+
+\subsection{Disparo del TRIAC}
+$R_3$ limita el pulso y $R_4$ desvía las corrientes de fuga. En el peor caso, el DIAC entrega cerca de \qty{50}{\milli\ampere}. La Tabla~\ref{tab:triac} compara ese pulso con la corriente de compuerta $I_{GT}$ de tres TRIAC de la misma familia~\cite{bta08}. El BTA08-600SW es el único con un margen holgado.
+
+\begin{table}[!t]
+\centering
+\caption{Margen de disparo con el DIAC más débil}\label{tab:triac}
+\begin{tabular}{lcc}
+\toprule
+TRIAC & $I_{GT}$ máxima & Pulso / $I_{GT}$\\
+\midrule
+BTA08-600SW & \qty{10}{\milli\ampere} & 5,0\\
+BTA08-600CW & \qty{35}{\milli\ampere} & 1,4\\
+BTA08-600BW & \qty{50}{\milli\ampere} & 1,0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Protección}
+El fusible de \qty{3,15}{\ampere} corta la fase ante un cortocircuito. El varistor, colocado después del fusible, limita los picos de la red. La red $R_5$--$C_3$ frena la subida de tensión en el TRIAC cuando se apaga con una carga inductiva; sin ella, podría volver a encender sin pulso. $C_1$, $C_2$ y $C_3$ son de clase X2, para uso directo en la red.
+
+\section{Validación}
+\subsection{Método}
+El circuito se simuló en ngspice~\cite{ngspice} con modelos propios del DIAC, el TRIAC y el varistor, ajustados a sus hojas de datos. Un programa ejecuta los ensayos, compara cada resultado con su límite y verifica que las piezas, los valores y las conexiones sean los del esquemático de KiCad. La Tabla~\ref{tab:resultados} resume los resultados. Las 792 comprobaciones cumplen.
+
+\begin{table}[!t]
+\centering
+\caption{Resultados de la simulación a \qty{120}{\volt} y \qty{300}{\watt}}\label{tab:resultados}
+\begin{tabularx}{\columnwidth}{@{}Yl@{}}
+\toprule
+Magnitud & Resultado\\
+\midrule
+Tensión en la carga & \qtyrange{31}{113}{\volt}\\
+Potencia en la carga & \qtyrange{20}{265}{\watt}\\
+Carga mínima & \qty{15}{\watt}\\
+Potencia en $R_{V1}$ & \qty{86}{\milli\watt}\\
+$dI/dt$ al conmutar, factor de potencia de 0,4 a 1 & $\leq$ \qty{1,3}{\ampere\per\milli\second}\\
+$dV/dt$ al conmutar, mismas cargas & $\leq$ \qty{1,2}{\volt\per\micro\second}\\
+Tensión en $U_1$ con un impulso de \qty{2}{\kilo\volt} & \qty{477}{\volt}\\
+Pico con lámpara fría & \qty{53}{\ampere}\\
+Corriente de fuga con $U_1$ apagado & \qty{4,5}{\milli\ampere}\\
+Potencia en $U_1$ & \qty{1,9}{\watt}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Regulación e histéresis}
+La Fig.~\ref{fig:regulacion} compara las dos versiones. La primera no enciende por debajo del \qty{20}{\percent} del giro; la segunda regula desde el inicio con piezas típicas y casi desde el inicio con las más desfavorables.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.98\columnwidth,height=5.2cm,xmin=0,xmax=100,ymin=0,ymax=125,xlabel={Giro de la perilla (\%)},ylabel={Tensión eficaz (V)},legend pos=south east]
+\addplot[azul,dashed,line width=0.7pt] table[x=giro,y=facil]{datos/regulacion.dat}; \addlegendentry{v2, piezas extremas}
+\addplot[azul,dashed,line width=0.7pt,forget plot] table[x=giro,y=peor]{datos/regulacion.dat};
+\addplot[azul,line width=1.1pt] table[x=giro,y=tip]{datos/regulacion.dat}; \addlegendentry{v2, piezas típicas}
+\addplot[naranja,line width=1.1pt] table[x=giro,y=v1]{datos/regulacion.dat}; \addlegendentry{v1}
+\end{axis}
+\end{tikzpicture}
+\caption{Tensión en una carga de \qty{300}{\watt} según el giro.}\label{fig:regulacion}
+\end{figure}
+
+En la Fig.~\ref{fig:histeresis} la perilla sube y baja despacio. En la primera versión, la lámpara enciende al \qty{26}{\percent} del giro, de golpe, y se apaga al \qty{15}{\percent}. En la segunda, las dos curvas casi coinciden: el punto de encendido queda fuera del recorrido con piezas típicas y al \qty{1,5}{\percent} con las más desfavorables.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.98\columnwidth,height=4.8cm,xmin=0,xmax=45,ymin=0,ymax=105,xlabel={Giro de la perilla (\%)},ylabel={Tensión eficaz (V)},legend columns=2,legend pos=north west]
+\addplot[naranja,line width=1.1pt] table{datos/histeresis_v1_sube.dat}; \addlegendentry{v1, subiendo}
+\addplot[naranja,dashed,line width=1.1pt] table{datos/histeresis_v1_baja.dat}; \addlegendentry{v1, bajando}
+\addplot[azul,line width=1.1pt] table{datos/histeresis_v2_sube.dat}; \addlegendentry{v2, subiendo}
+\addplot[azul,dashed,line width=1.1pt] table{datos/histeresis_v2_baja.dat}; \addlegendentry{v2, bajando}
+\end{axis}
+\end{tikzpicture}
+\caption{Histéresis de la perilla en las dos versiones.}\label{fig:histeresis}
+\end{figure}
+
+\subsection{Formas de onda}
+La Fig.~\ref{fig:ondas} muestra la tensión en la carga. El TRIAC recorta el inicio de cada semiciclo de forma casi simétrica: en las 100 placas de la sección siguiente, la tensión continua en la carga no pasa de \qty{1,1}{\volt}.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.98\columnwidth,height=4.8cm,xmin=0,xmax=16.67,ymin=-190,ymax=260,ytick={-170,0,170},xlabel={Tiempo (ms)},ylabel={Tensión (V)},legend columns=4,legend pos=north east]
+\addplot[gray,dashed] table[x=t,y=red]{datos/ondas.dat}; \addlegendentry{Red}
+\addplot[azul,line width=1pt] table[x=t,y=v90]{datos/ondas.dat}; \addlegendentry{\qty{90}{\percent}}
+\addplot[verde,line width=1pt] table[x=t,y=v50]{datos/ondas.dat}; \addlegendentry{\qty{50}{\percent}}
+\addplot[naranja,line width=1pt] table[x=t,y=v20]{datos/ondas.dat}; \addlegendentry{\qty{20}{\percent}}
+\end{axis}
+\end{tikzpicture}
+\caption{Tensión en la carga con tres posiciones de la perilla.}\label{fig:ondas}
+\end{figure}
+
+\subsection{Tolerancias}
+Se simularon 100 placas con tolerancias al azar en resistencias, condensadores, DIAC, TRIAC y potenciómetro, y con la red entre \qtyrange{108}{132}{\volt} (Fig.~\ref{fig:tolerancias}). El máximo casi no varía. El mínimo sí: seis placas se apagan con la perilla al inicio, y todas encienden antes del \qty{8}{\percent} del giro.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.98\columnwidth,height=4.6cm,xmin=-0.5,xmax=3.5,ymin=0,ymax=100,xtick={0,1,2,3},xticklabels={0,8,50,100},xlabel={Giro de la perilla (\%)},ylabel={Tensión / red (\%)}]
+\addplot[only marks,mark=*,mark size=1pt,azul,opacity=0.55] table{datos/tolerancias.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Tensión de 100 placas simuladas, relativa a la red.}\label{fig:tolerancias}
+\end{figure}
+
+\subsection{Temperatura}
+La temperatura de unión del TRIAC se estima con
+\begin{equation}
+T_J=T_a+P_{tot}R_{caja}+P_{U1}\left(R_{JC}+R_{CS}+R_{SA}\right),
+\end{equation}
+donde $R_{caja}$ corresponde a la carcasa cerrada, sin contar sus ranuras, y $R_{SA}=\qty{22}{\celsius\per\watt}$ es una estimación por el área del disipador. Con \qty{300}{\watt} resultan \qty{100}{\celsius} a \qty{25}{\celsius} de ambiente y \qty{115}{\celsius} a \qty{40}{\celsius} (Fig.~\ref{fig:termico}). Si además la red sube a \qty{132}{\volt}, llega a los \qty{125}{\celsius} que admite el BTA08: no queda margen.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.98\columnwidth,height=4.4cm,xmin=50,xmax=310,ymin=20,ymax=140,xlabel={Carga (W)},ylabel={$T_J$ (\unit{\celsius})},legend pos=south east]
+\addplot[naranja,mark=*,mark size=1.4pt,line width=1pt] table{datos/termico_40.dat}; \addlegendentry{Ambiente a \qty{40}{\celsius}}
+\addplot[azul,mark=*,mark size=1.4pt,line width=1pt] table{datos/termico_25.dat}; \addlegendentry{Ambiente a \qty{25}{\celsius}}
+\addplot[gray,dashed,domain=50:310]{125};
+\end{axis}
+\end{tikzpicture}
+\caption{Temperatura del TRIAC dentro de la carcasa. La línea gris es su máximo.}\label{fig:termico}
+\end{figure}
+
+\section{Placa}
+La placa (Figs.~\ref{fig:placa} y~\ref{fig:cobre}) mide \qtyproduct{64 x 50}{\milli\metre}, tiene dos capas y usa solo piezas de inserción. La red entra y sale por un borde, y el potenciómetro se conecta por el opuesto. Las pistas de la carga son de \qty{3}{\milli\metre} y hay al menos \qty{1,6}{\milli\metre} entre redes distintas. Para lograrlo en el TRIAC, su pata central se dobla \qty{3}{\milli\metre} hacia el frente. La tierra de protección pasa a la carga y al disipador.
+
+El diseño pasa la revisión eléctrica y las reglas del fabricante~\cite{jlc} sin errores. Las piezas de una placa cuestan \qty{7,74}{USD} en LCSC, consultadas el 23 de diciembre de 2026.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.8\columnwidth]{figuras/placa.jpg}
+\caption{Modelo tridimensional de la placa.}\label{fig:placa}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.49\columnwidth]{figuras/cobre_superior.png}\hfill
+\includegraphics[width=0.49\columnwidth]{figuras/cobre_inferior.png}
+\caption{Cara superior (izquierda) e inferior (derecha).}\label{fig:cobre}
+\end{figure}
+
+\section{Carcasa}
+La carcasa (Fig.~\ref{fig:carcasa}) mide \qtyproduct{75,3 x 84,8 x 46,6}{\milli\metre} y se imprime en cuatro piezas sin soportes. Se diseñó para que ningún metal accesible esté unido a la red: la placa se fija con tornillos de nylon, la perilla cubre el eje y la tuerca del potenciómetro, y los tornillos de cierre van en columnas aparte. Una brida interna sujeta los cables. En el modelo no hay choques entre las piezas.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figuras/carcasa.jpg}
+\caption{Carcasa cerrada y vista explosionada.}\label{fig:carcasa}
+\end{figure}
+
+\section{Limitaciones}
+Todos los resultados provienen de la simulación: la placa no se ha fabricado ni medido, y la carcasa no se ha impreso. La resistencia térmica del disipador es estimada y conviene medirla a \qty{300}{\watt}. No se evaluó el ruido de radio, que en este tipo de regulador suele requerir un filtro. El dimmer no tiene posición de apagado, no aísla de la red y no cuenta con certificación eléctrica.
+
+\section{Conclusiones}
+Una segunda red RC basta para quitar la zona muerta y la histéresis del dimmer clásico con piezas típicas. La elección del TRIAC importa tanto como la red: con el DIAC más débil, solo la versión de compuerta sensible conserva un margen holgado. El límite de potencia lo pone la temperatura, no la corriente del TRIAC. El paso pendiente es fabricar la placa y comparar estas cifras con mediciones.
+
+\begin{thebibliography}{99}
+\bibitem{mohan} N. Mohan, T. M. Undeland y W. P. Robbins, \textit{Power Electronics: Converters, Applications, and Design}, 3.ª ed. Hoboken: Wiley, 2003.
+\bibitem{db3} STMicroelectronics, «DB3, DB4, DC34: DIAC», hoja de datos. [En línea]. Disponible en: \url{https://www.lcsc.com/product-detail/C60568.html}
+\bibitem{tocos} TOCOS, «RV30: potenciómetro de carbón», hoja de datos. [En línea]. Disponible en: \url{https://www.lcsc.com/product-detail/C128201.html}
+\bibitem{bta08} STMicroelectronics, «BTA08, BTB08, T810, T835: \qty{8}{\ampere} TRIACs», hoja de datos DocID7472. [En línea]. Disponible en: \url{https://www.lcsc.com/product-detail/C153058.html}
+\bibitem{ngspice} «ngspice: open source SPICE simulator». [En línea]. Disponible en: \url{https://ngspice.sourceforge.io}
+\bibitem{jlc} JLCPCB, «PCB manufacturing \& assembly capabilities». [En línea]. Disponible en: \url{https://jlcpcb.com/capabilities/pcb-capabilities}. Consultado el 23 de diciembre de 2026.
+\end{thebibliography}
+\end{document}

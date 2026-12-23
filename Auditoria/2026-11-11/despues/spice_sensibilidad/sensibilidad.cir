@@ -1,0 +1,47 @@
+Actual PCB topology: switched live, 120 Vrms, 60 Hz, 24 ohm load
+.include behavioral.lib
+.param Rpot=1 Igt=35m Lload=1u
+VS AC_LINE_IN 0 SIN(0 169.7056 60)
+VFUSE AC_LINE_IN AC_HOT 0
+RL LOAD_SW NIND 24
+RCORE NIND 0 800
+LL NIND 0 {Lload}
+R1 LOAD_SW POT_TOP 2.2k
+RPOT POT_TOP VC1 {Rpot}
+C1 VC1 AC_HOT 68n IC=0
+R2 VC1 VC2 22k
+C2 VC2 AC_HOT 47n IC=0
+XD1 VC2 DIAC_OUT DB3
+R3 DIAC_OUT GPRE 100
+VGATE GPRE GATE 0
+R4 GATE AC_HOT 1k
+XU1 LOAD_SW GATE AC_HOT TRIAC_BEHAVIORAL Igt={Igt}
+R5 LOAD_SW SNUB_MID 100
+C3 SNUB_MID AC_HOT 100n IC=0
+.control
+set noaskquit
+foreach inductance 1u 40m
+ foreach threshold 10m 35m
+  foreach setting 1 20000 50000 75000 100000
+   alterparam Lload=$inductance
+   alterparam Igt=$threshold
+   alterparam Rpot=$setting
+   reset
+   tran 2u 160m 0 2u uic
+   let vload = v(LOAD_SW)
+   let ppot = (v(POT_TOP)-v(VC1))^2/$setting
+   let pr1 = (v(LOAD_SW)-v(POT_TOP))^2/2200
+   let igr = abs(i(VGATE))
+   let irc = (v(LOAD_SW)-v(POT_TOP))/2200
+   echo CASE L=$inductance IGT=$threshold POT=$setting
+   meas tran load_rms RMS vload from=80m to=160m
+   meas tran ppot_avg AVG ppot from=80m to=160m
+   meas tran pr1_avg AVG pr1 from=80m to=160m
+   meas tran ig_peak MAX igr from=80m to=160m
+   meas tran irc_rms RMS irc from=80m to=160m
+  end
+ end
+end
+quit
+.endc
+.end

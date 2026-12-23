@@ -1,0 +1,160 @@
+{
+  "model": "Generic behavioral sensitivity only; gate threshold 10/35mA; no worst-case commutation, tolerance or latching qualification",
+  "source": "actual PCB netlist topology, ideal fuse, 24ohm load, no MOV surge model",
+  "exit_code": 0,
+  "cases": [
+    {
+      "case": "L=1u IGT=10m POT=1",
+      "load_rms": 115.274,
+      "ppot_avg": 1.41137e-05,
+      "pr1_avg": 0.0310501,
+      "ig_peak": 0.0970881,
+      "irc_rms": 0.00375216
+    },
+    {
+      "case": "L=1u IGT=10m POT=20000",
+      "load_rms": 107.201,
+      "ppot_avg": 0.0547249,
+      "pr1_avg": 0.00601974,
+      "ig_peak": 0.0971203,
+      "irc_rms": 0.00165419
+    },
+    {
+      "case": "L=1u IGT=10m POT=50000",
+      "load_rms": 85.7479,
+      "ppot_avg": 0.0923615,
+      "pr1_avg": 0.00406391,
+      "ig_peak": 0.0971092,
+      "irc_rms": 0.00135916
+    },
+    {
+      "case": "L=1u IGT=10m POT=75000",
+      "load_rms": 61.346,
+      "ppot_avg": 0.106637,
+      "pr1_avg": 0.00312802,
+      "ig_peak": 0.0970045,
+      "irc_rms": 0.00119243
+    },
+    {
+      "case": "L=1u IGT=10m POT=100000",
+      "load_rms": 30.0936,
+      "ppot_avg": 0.107556,
+      "pr1_avg": 0.00236623,
+      "ig_peak": 0.0966343,
+      "irc_rms": 0.0010371
+    },
+    {
+      "case": "L=1u IGT=35m POT=1",
+      "load_rms": 115.274,
+      "ppot_avg": 1.40887e-05,
+      "pr1_avg": 0.0309951,
+      "ig_peak": 0.0975677,
+      "irc_rms": 0.00374899
+    },
+    {
+      "case": "L=1u IGT=35m POT=20000",
+      "load_rms": 107.224,
+      "ppot_avg": 0.0543527,
+      "pr1_avg": 0.0059788,
+      "ig_peak": 0.0977221,
+      "irc_rms": 0.00164856
+    },
+    {
+      "case": "L=1u IGT=35m POT=50000",
+      "load_rms": 85.877,
+      "ppot_avg": 0.0917845,
+      "pr1_avg": 0.00403852,
+      "ig_peak": 0.0977608,
+      "irc_rms": 0.00135491
+    },
+    {
+      "case": "L=1u IGT=35m POT=75000",
+      "load_rms": 61.6965,
+      "ppot_avg": 0.10594,
+      "pr1_avg": 0.00310758,
+      "ig_peak": 0.0975317,
+      "irc_rms": 0.00118852
+    },
+    {
+      "case": "L=1u IGT=35m POT=100000",
+      "load_rms": 30.8076,
+      "ppot_avg": 0.106881,
+      "pr1_avg": 0.00235138,
+      "ig_peak": 0.0972819,
+      "irc_rms": 0.00103383
+    },
+    {
+      "case": "L=40m IGT=10m POT=1",
+      "ppot_avg": 0.0,
+      "pr1_avg": 0.0,
+      "ig_peak": 0.0
+    },
+    {
+      "case": "L=40m IGT=10m POT=20000",
+      "ppot_avg": 0.0,
+      "pr1_avg": 0.0,
+      "ig_peak": 0.0
+    },
+    {
+      "case": "L=40m IGT=10m POT=50000",
+      "ppot_avg": 0.0,
+      "pr1_avg": 0.0,
+      "ig_peak": 0.0
+    },
+    {
+      "case": "L=40m IGT=10m POT=75000",
+      "ppot_avg": 0.0,
+      "pr1_avg": 0.0,
+      "ig_peak": 0.0
+    },
+    {
+      "case": "L=40m IGT=10m POT=100000",
+      "ppot_avg": 0.0,
+      "pr1_avg": 0.0,
+      "ig_peak": 0.0
+    },
+    {
+      "case": "L=40m IGT=35m POT=1",
+      "load_rms": 114.342,
+      "ppot_avg": 3.69579e-05,
+      "pr1_avg": 0.0813074,
+      "ig_peak": 0.0978081,
+      "irc_rms": 0.00607648
+    },
+    {
+      "case": "L=40m IGT=35m POT=20000",
+      "load_rms": 104.607,
+      "ppot_avg": 0.0737211,
+      "pr1_avg": 0.00810932,
+      "ig_peak": 0.0979167,
+      "irc_rms": 0.00191994
+    },
+    {
+      "case": "L=40m IGT=35m POT=50000",
+      "load_rms": 82.2052,
+      "ppot_avg": 0.102862,
+      "pr1_avg": 0.00452591,
+      "ig_peak": 0.0976762,
+      "irc_rms": 0.00143435
+    },
+    {
+      "case": "L=40m IGT=35m POT=75000",
+      "load_rms": 57.8622,
+      "ppot_avg": 0.111391,
+      "pr1_avg": 0.00326748,
+      "ig_peak": 0.0974918,
+      "irc_rms": 0.00121871
+    },
+    {
+      "case": "L=40m IGT=35m POT=100000",
+      "load_rms": 28.8996,
+      "ppot_avg": 0.108126,
+      "pr1_avg": 0.00237876,
+      "ig_peak": 0.0972304,
+      "irc_rms": 0.00103984
+    }
+  ],
+  "status": "partial",
+  "complete_cases": 15,
+  "incomplete_cases": 5
+}

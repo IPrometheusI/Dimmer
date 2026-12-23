@@ -1,0 +1,118 @@
+{
+  "sch_pins_checked": 32,
+  "pcb_pad_net_match": true,
+  "board_mm": [
+    80,
+    70
+  ],
+  "board_area_reduction_percent": 33.333333333333336,
+  "mounting_hole_grid_mm": [
+    70,
+    60
+  ],
+  "mounting_hole_edge_margins_mm": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "minimum_configured_clearance_mm": 1.6,
+  "new_drc_exclusions": 0,
+  "track_length_mm_before": 434.07,
+  "track_length_mm_after": 442.52,
+  "trace_estimate": {
+    "method": "classic IPC2221 outer conductor, illustrative, no thermal measurement",
+    "width_mm": 3,
+    "copper_um": 35,
+    "rise_c": 10,
+    "current_a": 5.303890997291743
+  },
+  "triac_estimate": {
+    "method": "DS2114 Vto=.85V,Rd=.05ohm; full sine at5A; Rja60,Rjc2.5K/W; assumed interface1K/W",
+    "power_w": 5.076344343667701,
+    "tj_no_sink_at_25c": 329.5806606200621,
+    "sink_max_k_per_w_for_tj105_at_40c": 9.304489924148243
+  },
+  "rv1": {
+    "full_track_power_w": 0.2,
+    "full_track_ohm": 100000,
+    "uniform_track_current_a": 0.001414213562373095,
+    "section_derating_inference": [
+      {
+        "case": "L=1u IGT=35m POT=1",
+        "power_w": 1.40887e-05,
+        "allowed_w": 2e-06,
+        "ratio_to_track_section_rating": 7.04435
+      },
+      {
+        "case": "L=1u IGT=35m POT=20000",
+        "power_w": 0.0543527,
+        "allowed_w": 0.04,
+        "ratio_to_track_section_rating": 1.3588174999999998
+      },
+      {
+        "case": "L=1u IGT=35m POT=50000",
+        "power_w": 0.0917845,
+        "allowed_w": 0.1,
+        "ratio_to_track_section_rating": 0.917845
+      },
+      {
+        "case": "L=1u IGT=35m POT=75000",
+        "power_w": 0.10594,
+        "allowed_w": 0.15,
+        "ratio_to_track_section_rating": 0.7062666666666667
+      },
+      {
+        "case": "L=1u IGT=35m POT=100000",
+        "power_w": 0.106881,
+        "allowed_w": 0.2,
+        "ratio_to_track_section_rating": 0.534405
+      },
+      {
+        "case": "L=40m IGT=35m POT=1",
+        "power_w": 3.69579e-05,
+        "allowed_w": 2e-06,
+        "ratio_to_track_section_rating": 18.47895
+      },
+      {
+        "case": "L=40m IGT=35m POT=20000",
+        "power_w": 0.0737211,
+        "allowed_w": 0.04,
+        "ratio_to_track_section_rating": 1.8430274999999998
+      },
+      {
+        "case": "L=40m IGT=35m POT=50000",
+        "power_w": 0.102862,
+        "allowed_w": 0.1,
+        "ratio_to_track_section_rating": 1.0286199999999999
+      },
+      {
+        "case": "L=40m IGT=35m POT=75000",
+        "power_w": 0.111391,
+        "allowed_w": 0.15,
+        "ratio_to_track_section_rating": 0.7426066666666667
+      },
+      {
+        "case": "L=40m IGT=35m POT=100000",
+        "power_w": 0.108126,
+        "allowed_w": 0.2,
+        "ratio_to_track_section_rating": 0.5406299999999999
+      }
+    ]
+  },
+  "spice": {
+    "valid_new_threshold_cases": 10,
+    "invalid_old_threshold_inductive_cases": 5,
+    "coverage": "behavioral sensitivity, no manufacturer qualification"
+  },
+  "old_20ohm_load": {
+    "ideal_full_power_w": 720.0,
+    "ideal_full_current_a": 6.0,
+    "fuse_a": 5
+  },
+  "hashes": {
+    "KiCad/Dimmer.kicad_pcb": "4f4034dd094f2ff4b5ef082dd3f2c1c4a498a0cb4ed2f06871cf837342bd1781",
+    "KiCad/Dimmer.kicad_sch": "d4e368d06534ad66c620fa3142f6f5c8ab4b4b70d40c8ce094178dabde49cde2",
+    "KiCad/Dimmer.kicad_pro": "f615e7253031aeb574a453ae09dbe70bdbe76bcef30f108c2755c3f2852df3d9"
+  }
+}

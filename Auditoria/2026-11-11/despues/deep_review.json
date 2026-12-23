@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "produced_for_run_id": "2026-11-11-despues",
+  "produced_at": "2026-11-11T03:10:00-06:00",
+  "findings": [
+    {
+      "detector": "deep_review",
+      "confidence": "medium",
+      "category": "reliability",
+      "severity": "warning",
+      "summary": "Potenci\u00f3metro sin validar como re\u00f3stato",
+      "description": "Inferencia por reducci\u00f3n proporcional de secci\u00f3n de pista; confirmar con fabricante.",
+      "evidence": {
+        "components": [
+          "RV1"
+        ],
+        "computation": {
+          "description": "Inferencia por reducci\u00f3n proporcional de secci\u00f3n de pista; confirmar con fabricante.",
+          "script": "tools/calculos_auditoria.py",
+          "result": "A 20kohm, caso inductivo35mA: P=0.0737211 W; referencia proporcional0.04 W"
+        }
+      },
+      "evidence_checked": "full",
+      "components": [
+        "RV1"
+      ],
+      "finding_id": "deep_review:e38e59cd7be6"
+    },
+    {
+      "detector": "deep_review",
+      "confidence": "medium",
+      "category": "simulation",
+      "severity": "warning",
+      "summary": "Modelo de simulaci\u00f3n y carga original requieren revisi\u00f3n",
+      "description": "Modelo conductual gen\u00e9rico, sin validaci\u00f3n ST; 20ohm ideal excede fusible.",
+      "evidence": {
+        "components": [
+          "U1",
+          "F1"
+        ],
+        "computation": {
+          "description": "Modelo conductual gen\u00e9rico, sin validaci\u00f3n ST; 20ohm ideal excede fusible.",
+          "script": "tools/calculos_auditoria.py",
+          "result": "10 casos35mA completos;5 casos inductivos10mA inv\u00e1lidos por convergencia; 20ohm ideal=6A frente a F1=5A"
+        }
+      },
+      "evidence_checked": "full",
+      "components": [
+        "U1",
+        "F1"
+      ],
+      "finding_id": "deep_review:1162e1654fe6"
+    },
+    {
+      "detector": "deep_review",
+      "confidence": "medium",
+      "category": "thermal",
+      "severity": "error",
+      "summary": "Disipador no dimensionado para plena carga",
+      "description": "Estimaci\u00f3n con datos est\u00e1ticos ST; requiere montaje y ensayo t\u00e9rmico.",
+      "evidence": {
+        "components": [
+          "U1"
+        ],
+        "computation": {
+          "description": "Estimaci\u00f3n con datos est\u00e1ticos ST; requiere montaje y ensayo t\u00e9rmico.",
+          "script": "tools/calculos_auditoria.py",
+          "result": "P=5.0763 W a 5 A; disipador estimado <=9.3045 K/W para Ta40C/Tj105C e interfaz1K/W"
+        }
+      },
+      "evidence_checked": "full",
+      "components": [
+        "U1"
+      ],
+      "finding_id": "deep_review:80d883fa24e8"
+    }
+  ],
+  "quarantined": []
+}

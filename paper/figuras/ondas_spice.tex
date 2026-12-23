@@ -1,0 +1,98 @@
+% Formas de onda en el dominio del tiempo (ngspice): 3 paneles apilados (ancho: 1 columna IEEE).
+\documentclass[border=2pt]{standalone}
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={
+    group size=1 by 3,
+    vertical sep=5.5mm,
+    x descriptions at=edge bottom,
+  },
+  width=82mm,
+  height=36mm,
+  xmin=0, xmax=33.33,
+  xtick={0,8.33,16.67,25.0,33.33},
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+  ylabel={$v(t)$ ($\si{V}$)},
+]
+  % --- Panel (a): 50% carga resistiva ---
+  \nextgroupplot[
+    ymin=-195, ymax=225,
+    ytick={-150,-75,0,75,150},
+    legend style={
+      at={(0.5,1.03)},
+      anchor=south,
+      legend columns=4,
+      font=\scriptsize,
+      inner sep=1pt,
+      column sep=3pt,
+    },
+  ]
+    \addplot[cbGrey, densely dotted, line width=0.75pt, no marks]
+      table[col sep=comma, x=t_ms, y=vline] {../datos/ondas_spice.csv};
+    \addlegendentry{$v_{\text{in}}(t)$}
+
+    \addplot[cbVermillion, densely dashed, line width=0.85pt, no marks]
+      table[col sep=comma, x=t_ms, y=vload1_50] {../datos/ondas_spice.csv};
+    \addlegendentry{$v_L$ v1.0}
+
+    \addplot[cbBlue, line width=0.95pt, no marks]
+      table[col sep=comma, x=t_ms, y=vload2_50] {../datos/ondas_spice.csv};
+    \addlegendentry{$v_L$ v2.0}
+
+    \addplot[cbGreen, line width=0.8pt, no marks]
+      table[col sep=comma, x=t_ms, y=vc2_50] {../datos/ondas_spice.csv};
+    \addlegendentry{$v_{C2}$ v2.0}
+
+    \node[panel label, font=\bfseries\scriptsize, fill=white, inner sep=1pt] at (rel axis cs:0.02,0.95)
+      {(a) Recorrido al $\SI{50}{\percent}$ (carga resistiva)};
+
+  % --- Panel (b): 94-95% carga resistiva (zona muerta v1 vs conduccion v2) ---
+  \nextgroupplot[
+    ymin=-195, ymax=225,
+    ytick={-150,-75,0,75,150},
+  ]
+    \addplot[cbGrey, densely dotted, line width=0.75pt, no marks]
+      table[col sep=comma, x=t_ms, y=vline] {../datos/ondas_spice.csv};
+
+    \addplot[cbVermillion, densely dashed, line width=0.95pt, no marks]
+      table[col sep=comma, x=t_ms, y=vload1_94] {../datos/ondas_spice.csv};
+
+    \addplot[cbBlue, line width=0.95pt, no marks]
+      table[col sep=comma, x=t_ms, y=vload2_95] {../datos/ondas_spice.csv};
+
+    \addplot[cbOrange, line width=0.8pt, no marks]
+      table[col sep=comma, x=t_ms, y=vc1_94] {../datos/ondas_spice.csv};
+
+    \node[font=\tiny, text=cbVermillion!90!black, fill=white, inner sep=0.8pt, anchor=north] at (axis cs:21.0,-45)
+      {v1.0 apagado ($|v_{C1}|=\SI{26,4}{V}<\SI{32}{V}$)};
+
+    \node[panel label, font=\bfseries\scriptsize, fill=white, inner sep=1pt] at (rel axis cs:0.02,0.95)
+      {(b) Recorrido al $\SI{95}{\percent}$ (corte en v1.0)};
+
+  % --- Panel (c): 60% carga inductiva (RL=20 Ohm, LL=40 mH) ---
+  \nextgroupplot[
+    xlabel={Tiempo $t$ ($\si{ms}$)},
+    ymin=-195, ymax=225,
+    ytick={-150,-75,0,75,150},
+  ]
+    \addplot[cbVermillion, densely dashed, line width=0.85pt, no marks]
+      table[col sep=comma, x=t_ms, y=vload1_ind] {../datos/ondas_spice.csv};
+
+    \addplot[cbBlue, line width=0.95pt, no marks]
+      table[col sep=comma, x=t_ms, y=vload2_ind] {../datos/ondas_spice.csv};
+
+    % Corriente de carga inductiva escalada x20 (1 A -> 20 V en escala vertical)
+    \addplot[cbPurple, line width=0.9pt, no marks]
+      table[col sep=comma, x=t_ms, y expr=\thisrow{iload2_ind}*20] {../datos/ondas_spice.csv};
+
+    \node[font=\tiny, text=cbPurple!90!black, fill=white, inner sep=0.8pt, anchor=north east] at (axis cs:32.8,-95)
+      {$i_L(t)\times\SI{20}{\ohm}$ (v2.0)};
+
+    \node[panel label, font=\bfseries\scriptsize, fill=white, inner sep=1pt] at (rel axis cs:0.02,0.95)
+      {(c) Carga inductiva al $\SI{60}{\percent}$ ($\SI{20}{\ohm}+\SI{40}{mH}$)};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

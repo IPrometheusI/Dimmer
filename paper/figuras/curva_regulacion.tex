@@ -1,0 +1,96 @@
+% Curvas de regulacion y modelo teorico (2 paneles lado a lado para figure* en IEEEtran).
+\documentclass[border=2pt]{standalone}
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={
+    group size=2 by 1,
+    horizontal sep=16mm,
+  },
+  width=78mm,
+  height=50mm,
+  grid=major,
+  grid style={gray!22, line width=0.3pt},
+]
+  % --- Panel (a): Curva de regulacion Vrms vs porcentaje de potenciometro ---
+  \nextgroupplot[
+    xlabel={Posici\'on del potenci\'ometro ($\si{\percent}$)},
+    ylabel={$V_{L,\text{rms}}$ ($\si{V}$)},
+    xmin=0, xmax=100,
+    ymin=0, ymax=132,
+    xtick={0,20,40,60,80,100},
+    ytick={0,20,40,60,80,100,120},
+    legend style={
+      at={(0.03,0.04)},
+      anchor=south west,
+      font=\scriptsize,
+      fill=white,
+      fill opacity=0.92,
+      inner sep=1.2pt,
+    },
+  ]
+    % v1.0 Inductiva (bloqueo dV/dt)
+    \addplot[cbOrange, line width=1.1pt, densely dashed, mark=diamond*, mark size=1.5pt]
+      table[col sep=comma, x=pct, y=vrms_v1_ind] {../datos/reg_sweep.csv};
+    \addlegendentry{v1.0 Inductiva (bloqueo $dV/dt$)}
+
+    % v1.0 Resistiva (con zona muerta)
+    \addplot[cbVermillion, line width=1.1pt, mark=square*, mark size=1.3pt]
+      table[col sep=comma, x=pct, y=vrms_v1_res] {../datos/reg_sweep.csv};
+    \addlegendentry{v1.0 Resistiva (corte $> \SI{90}{\percent}$)}
+
+    % v2.0 Resistiva
+    \addplot[cbBlue, line width=1.15pt, mark=*, mark size=1.4pt]
+      table[col sep=comma, x=pct, y=vrms_v2_res] {../datos/reg_sweep.csv};
+    \addlegendentry{v2.0 Resistiva ($\SI{29,0}{V}\text{--}\SI{116,9}{V}$)}
+
+    % v2.0 Inductiva
+    \addplot[cbGreen, line width=1.15pt, mark=triangle*, mark size=1.6pt]
+      table[col sep=comma, x=pct, y=vrms_v2_ind] {../datos/reg_sweep.csv};
+    \addlegendentry{v2.0 Inductiva ($\SI{28,0}{V}\text{--}\SI{115,5}{V}$)}
+
+    % Linea vertical de limite fasorial del paper original (74.85%)
+    \draw[cbGrey, densely dotted, line width=0.8pt] (axis cs:74.85,0) -- (axis cs:74.85,132);
+    \node[font=\tiny, text=cbBlack, anchor=south east, fill=white, inner sep=1pt] at (axis cs:73.8,98)
+      {$P_{1,\text{cr\'it}} = \SI{74,85}{\percent}$};
+
+    \node[panel label, fill=white, inner sep=1pt] at (rel axis cs:0.02,0.96) {(a)};
+
+  % --- Panel (b): Curva analitica teorica Vrms(alpha) y potencia normalizada ---
+  \nextgroupplot[
+    xlabel={\'Angulo de disparo $\alpha$ ($\si{\degree}$)},
+    ylabel={Magnitud ($\si{V}$ / $\si{\percent}$)},
+    xmin=0, xmax=180,
+    ymin=0, ymax=132,
+    xtick={0,30,60,90,120,150,180},
+    ytick={0,20,40,60,80,100,120},
+    legend style={
+      at={(0.03,0.06)},
+      anchor=south west,
+      font=\scriptsize,
+      fill=white,
+      fill opacity=0.92,
+      inner sep=1.2pt,
+    },
+  ]
+    % Vrms teorico
+    \addplot[cbBlue, line width=1.2pt, no marks]
+      table[col sep=comma, x=alpha_deg, y=vrms_teo] {../datos/curva_teorica.csv};
+    \addlegendentry{$V_{\text{rms}}(\alpha)$ te\'orico ($\si{V}$)}
+
+    % Potencia normalizada en porcentaje (0..100%)
+    \addplot[cbPurple, line width=1.2pt, densely dashed, no marks]
+      table[col sep=comma, x=alpha_deg, y expr=\thisrow{p_norm}*100] {../datos/curva_teorica.csv};
+    \addlegendentry{$P_L(\alpha)/P_{\text{m\'ax}}$ ($\si{\percent}$)}
+
+    % Punto alpha = 90 deg (Vrms = 84.85 V, P = 50%)
+    \addplot[only marks, mark=*, mark size=2.0pt, cbVermillion] coordinates {(90,84.85) (90,50.0)};
+    \draw[cbGrey, densely dotted, line width=0.7pt] (axis cs:90,0) -- (axis cs:90,84.85);
+    \node[font=\tiny, anchor=south west, fill=white, inner sep=1pt] at (axis cs:92,85)
+      {$\alpha=\SI{90}{\degree}: \SI{84,85}{V}_{\text{rms}}$ ($\SI{50}{\percent}\,P_{\text{m\'ax}}$)};
+
+    \node[panel label, fill=white, inner sep=1pt] at (rel axis cs:0.02,0.96) {(b)};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

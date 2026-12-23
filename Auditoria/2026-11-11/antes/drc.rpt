@@ -1,0 +1,171 @@
+** Drc report for Dimmer.kicad_pcb **
+** Created on 2026-11-11T02:33:50 **
+** Report includes: Errors, Warnings **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 51 Footprint errors **
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(105.0000 mm, 76.0000 mm): Footprint C1
+[net_conflict]: Pad net (Net-(C1-Pad1)) doesn't match net given by schematic (/VC1)
+    Local override; warning
+    @(105.0000 mm, 76.0000 mm): PTH pad 1 [Net-(C1-Pad1)] of C1
+[net_conflict]: Pad net (Net-(C1-Pad2)) doesn't match net given by schematic (/AC_NEUTRAL)
+    Local override; warning
+    @(120.0000 mm, 76.0000 mm): PTH pad 2 [Net-(C1-Pad2)] of C1
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(105.0000 mm, 90.0000 mm): Footprint C2
+[net_conflict]: Pad net (Net-(C2-Pad1)) doesn't match net given by schematic (/VC2)
+    Local override; warning
+    @(105.0000 mm, 90.0000 mm): PTH pad 1 [Net-(C2-Pad1)] of C2
+[net_conflict]: Pad net (Net-(C1-Pad2)) doesn't match net given by schematic (/AC_NEUTRAL)
+    Local override; warning
+    @(120.0000 mm, 90.0000 mm): PTH pad 2 [Net-(C1-Pad2)] of C2
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(76.0000 mm, 83.0000 mm): Footprint C3
+[net_conflict]: Pad net (Net-(C3-Pad1)) doesn't match net given by schematic (/SNUB_MID)
+    Local override; warning
+    @(76.0000 mm, 83.0000 mm): PTH pad 1 [Net-(C3-Pad1)] of C3
+[net_conflict]: Pad net (Net-(C1-Pad2)) doesn't match net given by schematic (/AC_NEUTRAL)
+    Local override; warning
+    @(91.0000 mm, 83.0000 mm): PTH pad 2 [Net-(C1-Pad2)] of C3
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(96.0000 mm, 97.0000 mm): Footprint D1
+[net_conflict]: Pad net (Net-(C2-Pad1)) doesn't match net given by schematic (/VC2)
+    Local override; warning
+    @(96.0000 mm, 97.0000 mm): PTH pad 1 [Net-(C2-Pad1)] of D1
+[net_conflict]: Pad net (Net-(D1-Pad2)) doesn't match net given by schematic (/DIAC_OUT)
+    Local override; warning
+    @(103.6200 mm, 97.0000 mm): PTH pad 2 [Net-(D1-Pad2)] of D1
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(60.0000 mm, 72.0000 mm): Footprint F1
+[net_conflict]: Pad net (Net-(F1-Pad1)) doesn't match net given by schematic (/AC_LINE_IN)
+    Local override; warning
+    @(60.0000 mm, 72.0000 mm): PTH pad 1 [Net-(F1-Pad1)] of F1
+[net_conflict]: Pad net (Net-(F1-Pad2)) doesn't match net given by schematic (/AC_HOT)
+    Local override; warning
+    @(65.0800 mm, 72.0100 mm): PTH pad 2 [Net-(F1-Pad2)] of F1
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(60.0000 mm, 62.0000 mm): Footprint J1
+[net_conflict]: Pad net (Net-(F1-Pad1)) doesn't match net given by schematic (/AC_LINE_IN)
+    Local override; warning
+    @(60.0000 mm, 62.0000 mm): PTH pad 1 [Net-(F1-Pad1)] of J1
+[net_conflict]: Pad net (Net-(C1-Pad2)) doesn't match net given by schematic (/AC_NEUTRAL)
+    Local override; warning
+    @(65.0800 mm, 62.0000 mm): PTH pad 2 [Net-(C1-Pad2)] of J1
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(78.0000 mm, 62.0000 mm): Footprint J2
+[net_conflict]: Pad net (Net-(F1-Pad2)) doesn't match net given by schematic (/AC_HOT)
+    Local override; warning
+    @(78.0000 mm, 62.0000 mm): PTH pad 1 [Net-(F1-Pad2)] of J2
+[net_conflict]: Pad net (Net-(J2-Pad2)) doesn't match net given by schematic (/LOAD_SW)
+    Local override; warning
+    @(83.0800 mm, 62.0000 mm): PTH pad 2 [Net-(J2-Pad2)] of J2
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(96.0000 mm, 62.0000 mm): Footprint R1
+[net_conflict]: Pad net (Net-(J2-Pad2)) doesn't match net given by schematic (/LOAD_SW)
+    Local override; warning
+    @(96.0000 mm, 62.0000 mm): PTH pad 1 [Net-(J2-Pad2)] of R1
+[net_conflict]: Pad net (Net-(R1-Pad2)) doesn't match net given by schematic (/POT_TOP)
+    Local override; warning
+    @(106.1600 mm, 62.0000 mm): PTH pad 2 [Net-(R1-Pad2)] of R1
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(96.0000 mm, 83.0000 mm): Footprint R2
+[net_conflict]: Pad net (Net-(C1-Pad1)) doesn't match net given by schematic (/VC1)
+    Local override; warning
+    @(96.0000 mm, 83.0000 mm): PTH pad 1 [Net-(C1-Pad1)] of R2
+[net_conflict]: Pad net (Net-(C2-Pad1)) doesn't match net given by schematic (/VC2)
+    Local override; warning
+    @(106.1600 mm, 83.0000 mm): PTH pad 2 [Net-(C2-Pad1)] of R2
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(96.0000 mm, 103.0000 mm): Footprint R3
+[net_conflict]: Pad net (Net-(D1-Pad2)) doesn't match net given by schematic (/DIAC_OUT)
+    Local override; warning
+    @(96.0000 mm, 103.0000 mm): PTH pad 1 [Net-(D1-Pad2)] of R3
+[net_conflict]: Pad net (GATE) doesn't match net given by schematic (/GATE)
+    Local override; warning
+    @(106.1600 mm, 103.0000 mm): PTH pad 2 [GATE] of R3
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(112.0000 mm, 103.0000 mm): Footprint R4
+[net_conflict]: Pad net (GATE) doesn't match net given by schematic (/GATE)
+    Local override; warning
+    @(112.0000 mm, 103.0000 mm): PTH pad 1 [GATE] of R4
+[net_conflict]: Pad net (Net-(C1-Pad2)) doesn't match net given by schematic (/AC_NEUTRAL)
+    Local override; warning
+    @(122.1600 mm, 103.0000 mm): PTH pad 2 [Net-(C1-Pad2)] of R4
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(76.0000 mm, 73.0000 mm): Footprint R5
+[net_conflict]: Pad net (Net-(J2-Pad2)) doesn't match net given by schematic (/LOAD_SW)
+    Local override; warning
+    @(76.0000 mm, 73.0000 mm): PTH pad 1 [Net-(J2-Pad2)] of R5
+[net_conflict]: Pad net (Net-(C3-Pad1)) doesn't match net given by schematic (/SNUB_MID)
+    Local override; warning
+    @(88.7000 mm, 73.0000 mm): PTH pad 2 [Net-(C3-Pad1)] of R5
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(118.0000 mm, 67.0000 mm): Footprint RV1
+[net_conflict]: Pad net (Net-(R1-Pad2)) doesn't match net given by schematic (/POT_TOP)
+    Local override; warning
+    @(118.0000 mm, 67.0000 mm): PTH pad 1 [Net-(R1-Pad2)] of RV1
+[net_conflict]: Pad net (Net-(C1-Pad1)) doesn't match net given by schematic (/VC1)
+    Local override; warning
+    @(118.0000 mm, 64.5000 mm): PTH pad 2 [Net-(C1-Pad1)] of RV1
+[net_conflict]: Pad net (Net-(C1-Pad1)) doesn't match net given by schematic (/VC1)
+    Local override; warning
+    @(118.0000 mm, 62.0000 mm): PTH pad 3 [Net-(C1-Pad1)] of RV1
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(60.0000 mm, 82.0000 mm): Footprint RV2
+[net_conflict]: Pad net (Net-(F1-Pad2)) doesn't match net given by schematic (/AC_HOT)
+    Local override; warning
+    @(60.0000 mm, 82.0000 mm): PTH pad 1 [Net-(F1-Pad2)] of RV2
+[net_conflict]: Pad net (Net-(C1-Pad2)) doesn't match net given by schematic (/AC_NEUTRAL)
+    Local override; warning
+    @(65.0000 mm, 83.8000 mm): PTH pad 2 [Net-(C1-Pad2)] of RV2
+[footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
+    Local override; warning
+    @(80.0000 mm, 95.0000 mm): Footprint U1
+[net_conflict]: Pad net (Net-(C1-Pad2)) doesn't match net given by schematic (/AC_NEUTRAL)
+    Local override; warning
+    @(80.0000 mm, 95.0000 mm): PTH pad 1 [Net-(C1-Pad2)] of U1
+[net_conflict]: Pad net (Net-(J2-Pad2)) doesn't match net given by schematic (/LOAD_SW)
+    Local override; warning
+    @(82.5400 mm, 95.0000 mm): PTH pad 2 [Net-(J2-Pad2)] of U1
+[net_conflict]: Pad net (GATE) doesn't match net given by schematic (/GATE)
+    Local override; warning
+    @(85.0800 mm, 95.0000 mm): PTH pad 3 [GATE] of U1
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(47.0000 mm, 45.0000 mm): Footprint H1
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(137.0000 mm, 45.0000 mm): Footprint H2
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(137.0000 mm, 119.0000 mm): Footprint H4
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(47.0000 mm, 119.0000 mm): Footprint H3
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

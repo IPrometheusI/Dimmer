@@ -1,0 +1,49 @@
+* Modelos propios del dimmer v2, ajustados a las hojas de datos (ensayo `modelos`).
+* Cada tiristor guarda su estado en un condensador: no hay saltos y la simulación converge.
+.func sp(x,w) {0.5*(x+sqrt(x*x+w*w))}
+.func pot(x,n) {x*pow(x*x+1e-6,(n-1)/2)}
+.func paso(x) {0.5*(1+tanh(x))}
+
+* DIAC DB3 (ST). Vbo = ruptura, dV = caída al disparar, Ibo = corriente de ruptura
+.param dv_db3=9 ibo=20u vbop=32 vbon=32
+.subckt DB3 a k
+Vs a x 0
+* al conducir, la caída baja de Vbo a Vbo-dV (resistencia negativa); s sigue a la corriente en 0,3 us
+Bi x k I = (sp(V(x,k)-vbop+dv_db3*V(s),5m)-sp(-V(x,k)-vbon+dv_db3*V(s),5m))/2 + V(x,k)/5meg
++ + ibo*pot(max(-1.05,min(1.05,V(x,k)/(0.5*(vbop+vbon)+0.5*(vbop-vbon)*tanh(V(x,k))))),31)
+Bs 0 s I = 1m*(max(0,abs(I(Vs))-ibo)/(max(0,abs(I(Vs))-ibo)+1.5m)-V(s))
+Cs s 0 0.3n ic=0
+Rs s 0 1g
+Cj a k 30p
+.ends
+
+* TRIAC BTA08-600SW (ST): dos tiristores en antiparalelo, p (A2 positivo) y z (A2 negativo).
+* igt, il, ih = disparo, enganche y mantenimiento; vto y rd = conducción (máximos a 125 °C)
+.param igt=5m il=15m ih=8m vto=0.85 rd=50m
+.subckt BTA08 a2 a1 g
+Vm a2 m 0
+Bm m a1 I = (V(p)+V(z))*(sp(V(m,a1)-vto,0.05)-sp(-V(m,a1)-vto,0.05))/rd + V(m,a1)/2meg
+Cj a2 a1 60p
+Vg g gi 0
+Bg gi a1 I = (sp(V(gi,a1)-0.75,0.05)-sp(-V(gi,a1)-0.75,0.05))/15 + V(gi,a1)/300
+* f = corriente de compuerta filtrada 1 us; e = tiempo encendido, que baja el umbral de enganche al de mantenimiento
+Bf 0 f I = 1m*(abs(I(Vg))-V(f))
+Cf f 0 1n ic=0
+Bp 0 p I = 1m*(min(1, paso((V(f)-igt)/(0.05*igt))*paso((V(m,a1)-0.4)/0.05)+paso((V(p)-0.5)*40)*paso((I(Vm)-(il+(ih-il)*V(e)))/0.3m))-V(p))
+Cp p 0 1n ic=0
+Bz 0 z I = 1m*(min(1, paso((V(f)-igt)/(0.05*igt))*paso((V(a1,m)-0.4)/0.05)+paso((V(z)-0.5)*40)*paso((0-I(Vm)-(il+(ih-il)*V(e)))/0.3m))-V(z))
+Cz z 0 1n ic=0
+Be 0 e I = 1m*(V(p)+V(z)-V(e))
+Ce e 0 50n ic=0
+Rf f 0 1g
+Rp p 0 1g
+Rz z 0 1g
+Re e 0 1g
+.ends
+
+* Varistor 14D241K: 240 V a 1 mA y 395 V a 50 A; la serie de 0,12 ohm representa la subida con miles de amperios
+.subckt MOV a b
+Rs a x 0.12
+Bv x b I = 1m*pot(max(-3,min(3,V(x,b)/240)),22.4)
+Cv a b 830p
+.ends

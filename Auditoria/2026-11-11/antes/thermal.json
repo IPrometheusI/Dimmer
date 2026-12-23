@@ -1,0 +1,80 @@
+{
+  "analyzer_type": "thermal",
+  "schema_version": "1.4.0",
+  "inputs": {
+    "source_files": [
+      "Auditoria/2026-11-11/antes/schematic.json",
+      "Auditoria/2026-11-11/antes/pcb.json"
+    ],
+    "source_hashes": {
+      "Auditoria/2026-11-11/antes/schematic.json": "91899bf3eaf880c89155f3117c547428eaaa5f683b582182d71a182af07dd66b",
+      "Auditoria/2026-11-11/antes/pcb.json": "bef7c016f1174bc5cbc885c97efd452488fd0278cfc8d321289c07c87703aed5"
+    },
+    "run_id": "20261111T083348Z-6ffc04",
+    "config_hash": null,
+    "upstream_artifacts": {
+      "schematic": {
+        "path": "Auditoria/2026-11-11/antes/schematic.json",
+        "sha256": "91899bf3eaf880c89155f3117c547428eaaa5f683b582182d71a182af07dd66b",
+        "schema_version": "1.4.0",
+        "run_id": "20261111T083348Z-6ffc04"
+      },
+      "pcb": {
+        "path": "Auditoria/2026-11-11/antes/pcb.json",
+        "sha256": "bef7c016f1174bc5cbc885c97efd452488fd0278cfc8d321289c07c87703aed5",
+        "schema_version": "1.4.0",
+        "run_id": "20261111T083348Z-6ffc04"
+      }
+    }
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "summary": {
+    "total_findings": 0,
+    "components_assessed": 0,
+    "components_skipped": 0,
+    "active": 0,
+    "suppressed": 0,
+    "by_severity": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    },
+    "thermal_score": null,
+    "skipped_reason": "No components had quantifiable power dissipation data (missing MPNs or no datasheet extraction cache)",
+    "total_board_dissipation_w": 0,
+    "components_analyzed": 0,
+    "components_above_85c": 0,
+    "components_above_tjmax": 0,
+    "ambient_c": 25.0
+  },
+  "findings": [],
+  "assessments": [],
+  "elapsed_s": 0.0,
+  "trust_summary": {
+    "total_findings": 0,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 0,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 0,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": null
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261111T083348Z-6ffc04"
+  }
+}

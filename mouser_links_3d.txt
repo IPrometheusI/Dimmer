@@ -1,0 +1,43 @@
+# Componentes Dimmer - links Mouser (para descargar modelo 3D / CAD)
+
+J1,J2  TB009-508-02BE
+https://www.mouser.co.cr/es/ProductDetail/Same-Sky/TB009-508-02BE?qs=vLWxofP3U2wCFk5uCkWTkA%3D%3D
+
+F1  39215000000
+https://www.mouser.co.cr/es/ProductDetail/Littelfuse/39215000000?qs=ZSIFh4sPSRq%2FknRZHyAI%2FQ%3D%3D
+
+RV2  MOV-07D241KC
+https://www.mouser.co.cr/es/ProductDetail/Bourns/MOV-07D241KC?qs=bDnubaabCY94Zyva%252BgsedQ%3D%3D
+
+R1  MFR50SFTE52-2K2
+https://www.mouser.co.cr/es/ProductDetail/YAGEO/MFR50SFTE52-2K2?qs=UFD7vfw3J8qaXPGmeOfnPw%3D%3D
+
+RV1  PTN15-A100NB20-H
+https://www.mouser.co.cr/es/ProductDetail/Same-Sky/PTN15-A100NB20-H?qs=rQFj71Wb1eXoLbozbfhDCA%3D%3D
+
+C1  R46KI26804001K
+https://www.mouser.co.cr/es/ProductDetail/KEMET/R46KI26804001K?qs=YtDK9c9sTdGgDAaQSCasag%3D%3D
+
+R2  SFR2500002202FR500
+https://www.mouser.co.cr/es/ProductDetail/Vishay-BC-Components/SFR2500002202FR500?qs=58bml8Dt%2FlnyR0N%252BaM6UBg%3D%3D
+
+C2  R46KI247000N0K
+https://www.mouser.co.cr/es/ProductDetail/KEMET/R46KI247000N0K?qs=D0iH%252BVFiYPMuodOXUM4dxg%3D%3D
+
+D1  DB3
+https://www.mouser.co.cr/es/ProductDetail/Diotec-Semiconductor/DB3?qs=OlC7AqGiEDkCI6IvksOWXA%3D%3D
+
+R3  MFR-50FRF52-100R
+https://www.mouser.co.cr/es/ProductDetail/YAGEO/MFR-50FRF52-100R?qs=C1%2FVxYzz81z9GZ0nJI88eg%3D%3D
+
+R4  MFR50SFTE52-1K
+https://www.mouser.co.cr/es/ProductDetail/YAGEO/MFR50SFTE52-1K?qs=UFD7vfw3J8rjiA2Tb0wrCA%3D%3D
+
+U1  BTA08-600CWRG
+https://www.mouser.co.cr/es/ProductDetail/STMicroelectronics/BTA08-600CWRG?qs=1H%252BfedfBQSO4gK%252BgsC7%2FTQ%3D%3D
+
+R5  SPR1CT52R101J
+https://www.mouser.co.cr/es/ProductDetail/KOA-Speer/SPR1CT52R101J?qs=4BIKAa0e08WfKNJurm0Fuw%3D%3D
+
+C3  R46KI310050M1M
+https://www.mouser.co.cr/es/ProductDetail/KEMET/R46KI310050M1M?qs=D0iH%252BVFiYPN0QXcQp6Fvfw%3D%3D

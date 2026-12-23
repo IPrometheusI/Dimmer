@@ -1,0 +1,409 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  8.33051e-02
+No. of Data Rows : 81030
+CASE L=1u IGT=10m POT=1
+load_rms            =  1.15274e+02 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  1.41137e-05 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  3.10501e-02 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.70881e-02 at=  9.31020e-02
+irc_rms             =  3.75216e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  1.39139e-02
+ Reference value :  1.05126e-01
+No. of Data Rows : 81016
+CASE L=1u IGT=10m POT=20000
+load_rms            =  1.07201e+02 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  5.47249e-02 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  6.01974e-03 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.71203e-02 at=  1.35941e-01
+irc_rms             =  1.65419e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  3.54662e-02
+ Reference value :  1.24970e-01
+No. of Data Rows : 81017
+CASE L=1u IGT=10m POT=50000
+load_rms            =  8.57479e+01 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  9.23615e-02 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  4.06391e-03 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.71092e-02 at=  1.45743e-01
+irc_rms             =  1.35916e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  5.52430e-02
+ Reference value :  1.46385e-01
+No. of Data Rows : 81066
+CASE L=1u IGT=10m POT=75000
+load_rms            =  6.13460e+01 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  1.06637e-01 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  3.12802e-03 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.70045e-02 at=  1.46903e-01
+irc_rms             =  1.19243e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  7.56870e-02
+No. of Data Rows : 81051
+CASE L=1u IGT=10m POT=100000
+load_rms            =  3.00936e+01 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  1.07556e-01 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  2.36623e-03 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.66343e-02 at=  8.15130e-02
+irc_rms             =  1.03710e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  3.95707e-03
+ Reference value :  9.24064e-02
+No. of Data Rows : 80978
+CASE L=1u IGT=35m POT=1
+load_rms            =  1.15274e+02 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  1.40887e-05 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  3.09951e-02 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.75677e-02 at=  8.47684e-02
+irc_rms             =  3.74899e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  2.02918e-02
+ Reference value :  1.10896e-01
+No. of Data Rows : 80928
+CASE L=1u IGT=35m POT=20000
+load_rms            =  1.07224e+02 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  5.43527e-02 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  5.97880e-03 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.77221e-02 at=  1.02606e-01
+irc_rms             =  1.64856e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  3.99046e-02
+ Reference value :  1.29740e-01
+No. of Data Rows : 80943
+CASE L=1u IGT=35m POT=50000
+load_rms            =  8.58770e+01 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  9.17845e-02 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  4.03852e-03 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.77608e-02 at=  9.57362e-02
+irc_rms             =  1.35491e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  5.84969e-02
+ Reference value :  1.48517e-01
+No. of Data Rows : 80964
+CASE L=1u IGT=35m POT=75000
+load_rms            =  6.16965e+01 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  1.05940e-01 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  3.10758e-03 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.75317e-02 at=  8.02223e-02
+irc_rms             =  1.18852e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  7.85868e-02
+No. of Data Rows : 80960
+CASE L=1u IGT=35m POT=100000
+load_rms            =  3.08076e+01 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  1.06881e-01 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  2.35138e-03 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.72819e-02 at=  1.48149e-01
+irc_rms             =  1.03383e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+doAnalyses: TRAN:  Timestep too small; time = 0.00142574, timestep = 2.5e-18: trouble with xu1:d_gate-instance d.xu1.d_gp
+
+
+tran simulation(s) aborted
+
+Error: measure  load_rms  rms(TRIG) : out of interval
+ meas tran load_rms rms vload from=80m to=160m failed!
+
+
+Error: measure  irc_rms  rms(TRIG) : out of interval
+ meas tran irc_rms rms irc from=80m to=160m failed!
+
+
+No. of Data Rows : 743
+CASE L=40m IGT=10m POT=1
+ppot_avg            =  0.00000e+00 from=  8.00000e-02 to=  1.42574e-03
+pr1_avg             =  0.00000e+00 from=  8.00000e-02 to=  1.42574e-03
+ig_peak             =  0.00000e+00 at=  0.00000e+00
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+doAnalyses: TRAN:  Timestep too small; time = 0.00246773, timestep = 2.5e-18: trouble with xu1:d_gate-instance d.xu1.d_gp
+
+
+tran simulation(s) aborted
+
+Error: measure  load_rms  rms(TRIG) : out of interval
+ meas tran load_rms rms vload from=80m to=160m failed!
+
+
+Error: measure  irc_rms  rms(TRIG) : out of interval
+ meas tran irc_rms rms irc from=80m to=160m failed!
+
+
+No. of Data Rows : 1264
+CASE L=40m IGT=10m POT=20000
+ppot_avg            =  0.00000e+00 from=  8.00000e-02 to=  2.46773e-03
+pr1_avg             =  0.00000e+00 from=  8.00000e-02 to=  2.46773e-03
+ig_peak             =  0.00000e+00 at=  0.00000e+00
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  1.90273e-03
+doAnalyses: TRAN:  Timestep too small; time = 0.00342923, timestep = 2.5e-18: trouble with xu1:d_gate-instance d.xu1.d_gp
+
+
+tran simulation(s) aborted
+
+Error: measure  load_rms  rms(TRIG) : out of interval
+ meas tran load_rms rms vload from=80m to=160m failed!
+
+
+Error: measure  irc_rms  rms(TRIG) : out of interval
+ meas tran irc_rms rms irc from=80m to=160m failed!
+
+
+No. of Data Rows : 1744
+CASE L=40m IGT=10m POT=50000
+ppot_avg            =  0.00000e+00 from=  8.00000e-02 to=  3.42923e-03
+pr1_avg             =  0.00000e+00 from=  8.00000e-02 to=  3.42923e-03
+ig_peak             =  0.00000e+00 at=  0.00000e+00
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+doAnalyses: TRAN:  Timestep too small; time = 0.00408923, timestep = 2.5e-18: trouble with xu1:d_gate-instance d.xu1.d_gp
+
+
+tran simulation(s) aborted
+
+Error: measure  load_rms  rms(TRIG) : out of interval
+ meas tran load_rms rms vload from=80m to=160m failed!
+
+
+Error: measure  irc_rms  rms(TRIG) : out of interval
+ meas tran irc_rms rms irc from=80m to=160m failed!
+
+
+No. of Data Rows : 2074
+CASE L=40m IGT=10m POT=75000
+ppot_avg            =  0.00000e+00 from=  8.00000e-02 to=  4.08923e-03
+pr1_avg             =  0.00000e+00 from=  8.00000e-02 to=  4.08923e-03
+ig_peak             =  0.00000e+00 at=  0.00000e+00
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+doAnalyses: TRAN:  Timestep too small; time = 0.00470879, timestep = 2.5e-18: trouble with xu1:d_gate-instance d.xu1.d_gp
+
+
+tran simulation(s) aborted
+
+Error: measure  load_rms  rms(TRIG) : out of interval
+ meas tran load_rms rms vload from=80m to=160m failed!
+
+
+Error: measure  irc_rms  rms(TRIG) : out of interval
+ meas tran irc_rms rms irc from=80m to=160m failed!
+
+
+No. of Data Rows : 2381
+CASE L=40m IGT=10m POT=100000
+ppot_avg            =  0.00000e+00 from=  8.00000e-02 to=  4.70879e-03
+pr1_avg             =  0.00000e+00 from=  8.00000e-02 to=  4.70879e-03
+ig_peak             =  0.00000e+00 at=  0.00000e+00
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  7.56035e-02
+No. of Data Rows : 80993
+CASE L=40m IGT=35m POT=1
+load_rms            =  1.14342e+02 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  3.69579e-05 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  8.13074e-02 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.78081e-02 at=  8.54127e-02
+irc_rms             =  6.07648e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  3.42175e-03
+ Reference value :  9.17537e-02
+No. of Data Rows : 81389
+CASE L=40m IGT=35m POT=20000
+load_rms            =  1.04607e+02 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  7.37211e-02 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  8.10932e-03 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.79167e-02 at=  8.63951e-02
+irc_rms             =  1.91994e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  1.89995e-02
+ Reference value :  1.08812e-01
+No. of Data Rows : 80937
+CASE L=40m IGT=35m POT=50000
+load_rms            =  8.22052e+01 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  1.02862e-01 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  4.52591e-03 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.76762e-02 at=  8.77468e-02
+irc_rms             =  1.43435e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  3.75255e-02
+ Reference value :  1.27090e-01
+No. of Data Rows : 80953
+CASE L=40m IGT=35m POT=75000
+load_rms            =  5.78622e+01 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  1.11391e-01 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  3.26748e-03 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.74918e-02 at=  1.55506e-01
+irc_rms             =  1.21871e-03 from=  8.00000e-02 to=  1.60000e-01
+Reset re-loads circuit actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Circuit: actual pcb topology: switched live, 120 vrms, 60 hz, 24 ohm load
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  5.59417e-02
+ Reference value :  1.45669e-01
+No. of Data Rows : 80938
+CASE L=40m IGT=35m POT=100000
+load_rms            =  2.88996e+01 from=  8.00000e-02 to=  1.60000e-01
+ppot_avg            =  1.08126e-01 from=  8.00000e-02 to=  1.60000e-01
+pr1_avg             =  2.37876e-03 from=  8.00000e-02 to=  1.60000e-01
+ig_peak             =  9.72304e-02 at=  1.31695e-01
+irc_rms             =  1.03984e-03 from=  8.00000e-02 to=  1.60000e-01
+ngspice-47 done

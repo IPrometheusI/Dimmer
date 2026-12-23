@@ -1,0 +1,47 @@
+* ===========================================================================
+* Prueba del Circuito Original con Carga Inductiva (RL = 20 Ohm, LL = 40 mH)
+* Demostracion de falla de disparo / asimetria / re-disparo dV/dt sin Snubber
+* y sin resistor limitador RG (pulso de compuerta demasiado corto para I_latch)
+* ===========================================================================
+.title Dimmer Original con Carga Inductiva - Validacion en ngspice
+.include models.lib
+
+.param Vpeak = 169.7056
+.param Freq  = 60
+.param Rpot  = 5000
+
+Vs line 0 SIN(0 {Vpeak} {Freq})
+
+* Carga inductiva (Motor / Ventilador AC: RL = 20 Ohm, LL = 40 mH, XL = 15.08 Ohm)
+RL line n_ind 20
+Rcore n_ind mt2 800
+LL n_ind mt2 40m IC=0
+
+* Red de desfase RC original
+V_rc mt2 n_rc 0
+R1 n_rc n_pot 2.6k
+RP1 n_pot vc {Rpot}
+C1 vc 0 1u IC=0
+
+* Disparo directo por DIAC DB3 (sin RG: descarga ultrarrapida de C1)
+XDIAC vc g_pre DB3
+V_gate g_pre gate 0
+
+* TRIAC BT137-600E sin red Snubber
+XTRIAC mt2 gate 0 BT137_600E
+
+.tran 10u 100m 0 10u uic
+
+.control
+  tran 10u 100m 0 10u uic
+  let vload = v(line) - v(mt2)
+  let iload = i(Vs)
+  let ig_abs = abs(i(V_gate))
+  meas tran Vload_rms RMS vload from=33.33m to=100m
+  meas tran Vload_avg AVG vload from=33.33m to=100m
+  meas tran Ig_peak MAX ig_abs from=33.33m to=100m
+  print Vload_rms Vload_avg Ig_peak
+  wrdata orig_inductive.dat v(line) vload v(mt2) v(vc) i(V_gate) iload
+  quit
+.endc
+.end
