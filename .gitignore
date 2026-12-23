@@ -24,7 +24,7 @@ _autosave-*
 fp-info-cache
 *.lck
 
-# Contiene una clave privada de la API de Mouser: no publicar
+# Búsqueda de piezas en Mouser: solo en la copia local
 /Simulaciones/mouser_search.py
 /Simulaciones/mouser_results.json
 
